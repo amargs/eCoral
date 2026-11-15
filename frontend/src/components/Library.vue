@@ -68,11 +68,6 @@ const heading = computed(() => (lectionary.value ? 'Leccionário' : 'Cancioneiro
 
 const inEditor = computed(() => (lectionary.value ? sunday.value : editing.value))
 
-const seasonLabel = computed(() => {
-  const id = sunday.value?.season
-  return SEASONS.find((item) => item.id === id)?.label || id || ''
-})
-
 const sundayDirty = computed(() => sunday.value && sundaySnapshot() !== sundayBaseline.value)
 
 const canSaveSunday = computed(() => sundayDirty.value && !busy.value)
@@ -638,10 +633,7 @@ onUnmounted(() => {
     <div v-if="lectionary && sunday" class="sunday-lead">
       <p class="sunday-title">{{ sunday.name }}<template v-if="sunday.ano"> · Ano {{ sunday.ano }}</template></p>
       <p class="sunday-note">
-        <template v-if="seasonLabel">{{ seasonLabel }}. </template>
-        <template v-if="sunday.ano">Estas frases ficam neste domingo do ano {{ sunday.ano }}, para qualquer data em que ele calhe.</template>
-        <template v-else>Estas frases ficam nesta solenidade, para qualquer ano.</template>
-        A próxima Eucaristia lê-as, salvo se as substituir só para essa apresentação.
+        Estas referências/citações serão incluídas nas apresentações do respectivo domingo/solenidade. Alterar nesta secção irá persistir a nova referência em todas as celebrações futuras. Para modificar apenas numa celebração em particular, efetue a substituição na secção "Capas e leituras" da apresentação.
       </p>
     </div>
     <section v-if="!lectionary && editing" class="panel catalog-editor">
@@ -724,7 +716,7 @@ onUnmounted(() => {
       <p v-if="error" class="status error">{{ error }}</p>
     </section>
     <section v-else-if="lectionary && sunday" class="panel catalog-editor">
-      <h2>Frases</h2>
+      <h2>Leituras</h2>
       <div class="readings">
         <div class="reading">
           <span>Primeira leitura</span>
@@ -742,7 +734,7 @@ onUnmounted(() => {
         </div>
         <label class="reading">
           <span>Salmo</span>
-          <input v-model="salmo" type="text" placeholder="Citação" aria-label="Salmo" />
+          <input v-model="salmo" type="text" placeholder="Refrão" aria-label="Salmo" />
         </label>
         <label v-if="sunday.lenten" class="reading">
           <span>Estrofe da aclamação</span>

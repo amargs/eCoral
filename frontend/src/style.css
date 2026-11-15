@@ -2379,10 +2379,6 @@ input:not([type="checkbox"]):not([type="radio"])::placeholder {
   margin: -0.55rem 0 1.25rem;
 }
 
-.sunday-lead .sunday-note {
-  max-width: 65ch;
-}
-
 .sunday-meta,
 .sunday-note {
   color: var(--muted);
