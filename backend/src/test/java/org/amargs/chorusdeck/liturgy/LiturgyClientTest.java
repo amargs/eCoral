@@ -314,6 +314,7 @@ class LiturgyClientTest {
         Files.writeString(file, """
                 {
                   "dates": {
+                    "2024-02-18": "lent-1/B",
                     "2027-03-07": "lent-1/B",
                     "2026-10-18": "ordinary-29/A"
                   },
@@ -346,7 +347,10 @@ class LiturgyClientTest {
                 .filter(entry -> entry.key().equals("lent-1/B")).findFirst().orElseThrow();
         assertEquals(false, ordinary.incomplete());
         assertEquals("A", ordinary.ano());
+        assertEquals("2026-10-18", ordinary.date());
         assertEquals(true, lent.incomplete());
+        assertEquals("2027-03-07", lent.date());
+        assertEquals("", listed.get(0).date());
         assertEquals(1, listed.stream().filter(entry -> entry.key().equals("all-saints")).count());
         assertEquals(1, listed.stream().filter(entry -> entry.key().equals("ordinary-29/A")).count());
         assertTrue(listed.stream().anyMatch(entry -> entry.key().equals("corpus-christi/C") && entry.solemnity()));

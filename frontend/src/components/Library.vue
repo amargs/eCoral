@@ -72,6 +72,21 @@ const sundayDirty = computed(() => sunday.value && sundaySnapshot() !== sundayBa
 
 const canSaveSunday = computed(() => sundayDirty.value && !busy.value)
 
+const liturgyUrl = computed(() => {
+  const stored = sunday.value?.date
+  if (!stored || !readingsOpen.value) return ''
+  const [year, month, day] = stored.split('-')
+  if (!year || !month || !day) return ''
+  return `https://www.liturgia.pt/liturgiadiaria/dia.php?data=${year}-${Number(month)}-${Number(day)}`
+})
+
+const readingsOpen = computed(() => {
+  if (!sunday.value) return false
+  const values = [primeira.value, primeiraRef.value, segunda.value, segundaRef.value, salmo.value, evangelho.value, evangelhoRef.value]
+  if (sunday.value.lenten) values.push(louvor.value)
+  return values.some((value) => !value.trim())
+})
+
 const sundayFiltersActive = computed(() =>
   sundayQuery.value.trim() !== '' ||
   sundayOrder.value !== 'liturgical' ||
@@ -748,6 +763,9 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
+      <p v-if="liturgyUrl" class="reading-note">
+        <a :href="liturgyUrl" target="_blank" rel="noopener noreferrer">Abrir liturgia.pt para consultar</a>
+      </p>
       <div class="catalog-actions">
         <button type="button" :disabled="busy" @click="requestCloseSunday">Cancelar</button>
         <button class="primary" type="button" :disabled="!canSaveSunday" @click="saveSunday">

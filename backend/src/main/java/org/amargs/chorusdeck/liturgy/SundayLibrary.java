@@ -132,7 +132,8 @@ public final class SundayLibrary {
             String salmo,
             String evangelhoRef,
             String evangelho,
-            String louvor) {
+            String louvor,
+            String date) {
     }
 
     /** The lectionary, with whatever sentences are already stored. Does not call the calendar. */
@@ -358,7 +359,23 @@ public final class SundayLibrary {
                 salmo,
                 evangelhoRef,
                 evangelho,
-                louvor);
+                louvor,
+                dateFor(entry.key()));
+    }
+
+    /** The latest stored calendar day for this celebration, or empty when none is cached. */
+    private String dateFor(String key) {
+        if (root == null || key == null) {
+            return "";
+        }
+        String found = "";
+        for (var entry : dates().properties()) {
+            JsonNode value = entry.getValue();
+            if (value != null && value.isTextual() && key.equals(value.asText()) && entry.getKey().compareTo(found) > 0) {
+                found = entry.getKey();
+            }
+        }
+        return found;
     }
 
     private ObjectNode ensure(Lectionary.Entry entry) {
