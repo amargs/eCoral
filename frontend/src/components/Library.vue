@@ -140,8 +140,8 @@ const openSundayLabel = computed(() => {
 function blankReadings(day) {
   const names = []
   if (!String(day.primeira || '').trim()) names.push('Primeira leitura')
-  if (!String(day.segunda || '').trim()) names.push('Segunda leitura')
   if (!String(day.salmo || '').trim()) names.push('Salmo')
+  if (!String(day.segunda || '').trim()) names.push('Segunda leitura')
   if (day.lenten && !String(day.louvor || '').trim()) names.push('Estrofe da aclamação')
   if (!String(day.evangelho || '').trim()) names.push('Evangelho')
   if (names.length < 2) return names[0] || 'por preencher'
@@ -740,6 +740,10 @@ onUnmounted(() => {
             <input v-model="primeira" type="text" placeholder="Citação" aria-label="Primeira leitura" />
           </div>
         </div>
+        <label class="reading">
+          <span>Salmo</span>
+          <input v-model="salmo" type="text" placeholder="Refrão" aria-label="Salmo" />
+        </label>
         <div class="reading">
           <span>Segunda leitura</span>
           <div class="reading-pair">
@@ -747,10 +751,6 @@ onUnmounted(() => {
             <input v-model="segunda" type="text" placeholder="Citação" aria-label="Segunda leitura" />
           </div>
         </div>
-        <label class="reading">
-          <span>Salmo</span>
-          <input v-model="salmo" type="text" placeholder="Refrão" aria-label="Salmo" />
-        </label>
         <label v-if="sunday.lenten" class="reading">
           <span>Estrofe da aclamação</span>
           <input v-model="louvor" type="text" placeholder="Citação" aria-label="Estrofe da aclamação" />
