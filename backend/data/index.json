@@ -145,7 +145,7 @@
 }, {
   "id" : 27,
   "title" : "Confiarei",
-  "content" : [ "Confiarei, nessa voz que não se impõe\nMas que ouço bem cá dentro \nNo silêncio a segredar. \nConfiarei, ainda que mil outras vozes \nCorram muito mais velozes \nPara me fazer parar.", "E avançarei, \nAvançarei no meu caminho \nAgora eu sei, \nQue Tu comigo vens também, \nAonde fores, aí estarei \nEm Ti avançarei!", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, por verdes prados me levas\nE em Teu olhar sossegas \nA pressa do meu olhar. \nConfiarei, a frescura das Tuas fontes\nDeixa a minha vida cheia\nMinha taça a transbordar.", "E avançarei, \nAvançarei no meu caminho \nAgora eu sei, \nQue Tu comigo vens também, \nAonde fores, aí estarei \nEm Ti avançarei!", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, na Tua mão que\n  não me prende\nMas que guia cada passo \nDo caminho que eu fizer, \nConfiarei, ainda que o dia\n  escureça \nNão há mal que me aconteça, \nSe eu contigo estiver.", "E avançarei, \nAvançarei no meu caminho \nAgora eu sei, \nQue Tu comigo vens também, \nAonde fores, aí estarei \nEm Ti avançarei!", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**" ],
+  "content" : [ "Confiarei, nessa voz que não se impõe\nMas que ouço bem cá dentro \nNo silêncio a segredar. \nConfiarei, ainda que mil outras vozes \nCorram muito mais velozes \nPara me fazer parar.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, por verdes prados me levas\nE em Teu olhar sossegas \nA pressa do meu olhar. \nConfiarei, a frescura das Tuas fontes\nDeixa a minha vida cheia\nMinha taça a transbordar.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, na Tua mão que não me prende\nMas que guia cada passo \nDo caminho que eu fizer, \nConfiarei, ainda que o dia escureça \nNão há mal que me aconteça, \nSe eu contigo estiver.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**" ],
   "bookId" : "26",
   "titleAlt" : "O Senhor é meu pastor"
 }, {
@@ -980,7 +980,8 @@
   "id" : 192,
   "title" : "Louvor a vós",
   "content" : [ "**Louvor a Vós, **\n**Rei da eterna glória, **\n**louvor a Vós! (X2)**\n\nNem só de Pão vive o homem, mas de toda a palavra que sai da boca de Deus." ],
-  "bookId" : "A14"
+  "bookId" : "A14",
+  "verseSundays" : [ "lent-1/B" ]
 }, {
   "id" : 193,
   "title" : "Sou a vida e a verdade",

@@ -33,7 +33,43 @@
     "2027-02-28" : "lent-3/B",
     "2027-02-21" : "lent-2/B",
     "2025-11-30" : "advent-1/A",
-    "2025-12-28" : "holy-family/A"
+    "2025-12-28" : "holy-family/A",
+    "2026-04-05" : "easter-sunday/A",
+    "2027-05-23" : "trinity/B",
+    "2027-05-09" : "easter-7/B",
+    "2026-12-20" : "advent-4/B",
+    "2027-01-24" : "ordinary-3/B",
+    "2027-01-31" : "ordinary-4/B",
+    "2027-02-07" : "ordinary-5/B",
+    "2027-03-28" : "easter-sunday/B",
+    "2027-04-04" : "easter-2/B",
+    "2027-04-11" : "easter-3/B",
+    "2027-05-02" : "easter-6/B",
+    "2027-05-30" : "corpus-christi/B",
+    "2027-06-06" : "ordinary-10/B",
+    "2027-06-13" : "ordinary-11/B",
+    "2027-06-20" : "ordinary-12/B",
+    "2027-06-27" : "ordinary-13/B",
+    "2027-07-04" : "ordinary-14/B",
+    "2027-07-11" : "ordinary-15/B",
+    "2027-07-18" : "ordinary-16/B",
+    "2027-08-01" : "ordinary-18/B",
+    "2027-08-08" : "ordinary-19/B",
+    "2027-08-22" : "ordinary-21/B",
+    "2027-08-29" : "ordinary-22/B",
+    "2027-09-05" : "ordinary-23/B",
+    "2027-09-12" : "ordinary-24/B",
+    "2027-09-19" : "ordinary-25/B",
+    "2027-09-26" : "ordinary-26/B",
+    "2027-10-03" : "ordinary-27/B",
+    "2027-10-10" : "ordinary-28/B",
+    "2027-10-17" : "ordinary-29/B",
+    "2027-10-24" : "ordinary-30/B",
+    "2027-10-31" : "ordinary-31/B",
+    "2027-11-07" : "ordinary-32/B",
+    "2027-11-14" : "ordinary-33/B",
+    "2027-11-21" : "ordinary-34/B",
+    "2027-11-28" : "advent-1/C"
   },
   "sundays" : {
     "ordinary-29/A" : {
@@ -61,7 +97,7 @@
         "citacao" : ""
       },
       "segunda" : {
-        "referencia" : "2Pd 3, 8-14",
+        "referencia" : "2Pe 3, 8-14",
         "citacao" : ""
       },
       "salmo" : "",
@@ -219,7 +255,7 @@
         "citacao" : ""
       },
       "segunda" : {
-        "referencia" : "Heb 5, 7-9",
+        "referencia" : "Hb 5, 7-9",
         "citacao" : ""
       },
       "salmo" : "",
@@ -268,7 +304,7 @@
       "season" : "advento",
       "cover" : "Capa - Domingo III Advento",
       "primeira" : {
-        "referencia" : "Sf 3, 14-18",
+        "referencia" : "Zep 3, 14-18",
         "citacao" : ""
       },
       "segunda" : {
@@ -408,7 +444,7 @@
         "citacao" : "A Sabedoria faz-se encontrar aos que a procuram"
       },
       "segunda" : {
-        "referencia" : "1Ts 4, 13-18",
+        "referencia" : "1 Tes 4, 13-18",
         "citacao" : "Deus levará com Jesus os que em Jesus tiverem morrido"
       },
       "salmo" : "A minha alma tem sede de Vós, meu Deus.",
@@ -459,7 +495,7 @@
         "citacao" : ""
       },
       "segunda" : {
-        "referencia" : "1Pd 3, 18-22",
+        "referencia" : "1Pe 3, 18-22",
         "citacao" : ""
       },
       "salmo" : "",
@@ -483,7 +519,7 @@
         "citacao" : "Alegrai-vos e exultai, porque é grande nos Céus a vossa recompensa"
       },
       "segunda" : {
-        "referencia" : "1Jo 3, 1-3",
+        "referencia" : "1 Jo 3, 1-3",
         "citacao" : "Veremos a Deus tal como Ele é"
       }
     },
@@ -539,7 +575,7 @@
       }
     },
     "pentecost/A" : {
-      "domingo" : "Solenidade do Pentecostes",
+      "domingo" : "Domingo de Pentecostes",
       "season" : "pentecostes",
       "primeira" : {
         "referencia" : "At 2, 1-11",
@@ -656,6 +692,618 @@
       "salmo" : "",
       "evangelho" : {
         "referencia" : "Mt 2, 13-15, 19-23",
+        "citacao" : ""
+      }
+    },
+    "easter-sunday/A" : {
+      "domingo" : "Domingo de Páscoa",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 10, 34, 37-43",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Cl 3, 1-4",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 20, 1-9",
+        "citacao" : ""
+      }
+    },
+    "trinity/B" : {
+      "domingo" : "Solenidade da Santíssima Trindade",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dt 4, 32-34, 39-40",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Rm 8, 14-17",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mt 28, 16-20",
+        "citacao" : ""
+      }
+    },
+    "easter-7/B" : {
+      "domingo" : "Solenidade da Ascensão do Senhor",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 1, 1-11",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 4, 1-13",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 16, 15-20",
+        "citacao" : ""
+      }
+    },
+    "advent-4/B" : {
+      "domingo" : "Domingo IV",
+      "season" : "advento",
+      "primeira" : {
+        "referencia" : "2Sm 7, 1-5, 8-11, 16",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Rm 16, 25-27",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Lc 1, 26-38",
+        "citacao" : ""
+      }
+    },
+    "ordinary-3/B" : {
+      "domingo" : "Domingo III",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jon 3, 1-5, 10",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Cor 7, 29-31",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 1, 14-20",
+        "citacao" : ""
+      }
+    },
+    "ordinary-4/B" : {
+      "domingo" : "Domingo IV",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dt 18, 15-20",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Cor 7, 32-35",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 1, 21-28",
+        "citacao" : ""
+      }
+    },
+    "ordinary-5/B" : {
+      "domingo" : "Domingo V",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jb 7, 1-4, 6-7",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Cor 9, 16-19, 22-23",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 1, 29-39",
+        "citacao" : ""
+      }
+    },
+    "easter-sunday/B" : {
+      "domingo" : "Domingo de Páscoa",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 10, 34, 37-43",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Cl 3, 1-4",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 20, 1-9",
+        "citacao" : ""
+      }
+    },
+    "easter-2/B" : {
+      "domingo" : "Domingo II",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 4, 32-35",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 20, 19-31",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Jo 5, 1-6",
+        "citacao" : ""
+      }
+    },
+    "easter-3/B" : {
+      "domingo" : "Domingo III",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 3, 13-15, 17-19",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Jo 2, 1-5",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Lc 24, 35-48",
+        "citacao" : ""
+      }
+    },
+    "easter-6/B" : {
+      "domingo" : "Domingo VI",
+      "season" : "pascoa",
+      "primeira" : {
+        "referencia" : "At 10, 25-26, 34-35, 44-48",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Jo 4, 7-10",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 15, 9-17",
+        "citacao" : ""
+      }
+    },
+    "corpus-christi/B" : {
+      "domingo" : "Solenidade do Santíssimo Corpo e Sangue de Cristo",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Ex 24, 3-8",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 9, 11-15",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 14, 12-16, 22-26",
+        "citacao" : ""
+      }
+    },
+    "ordinary-10/B" : {
+      "domingo" : "Domingo X",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Gn 3, 9-15",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "2Cor 4, 13-5, 1",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 3, 20-35",
+        "citacao" : ""
+      }
+    },
+    "ordinary-11/B" : {
+      "domingo" : "Domingo XI",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Ez 17, 22-24",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "2Cor 5, 6-10",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 4, 26-34",
+        "citacao" : ""
+      }
+    },
+    "ordinary-12/B" : {
+      "domingo" : "Domingo XII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jb 38, 1, 8-11",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "2Cor 5, 14-17",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 4, 35-41",
+        "citacao" : ""
+      }
+    },
+    "ordinary-13/B" : {
+      "domingo" : "Domingo XIII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Sb 1, 13-15, 2, 23-24",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "2Cor 8, 7, 9, 13-15",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 5, 21-43",
+        "citacao" : ""
+      }
+    },
+    "ordinary-14/B" : {
+      "domingo" : "Domingo XIV",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Ez 2, 2-5",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "2Cor 12, 7-10",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 6, 1-6",
+        "citacao" : ""
+      }
+    },
+    "ordinary-15/B" : {
+      "domingo" : "Domingo XV",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Am 7, 12-15",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 1, 3-14",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 6, 7-13",
+        "citacao" : ""
+      }
+    },
+    "ordinary-16/B" : {
+      "domingo" : "Domingo XVI",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jr 23, 1-6",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 2, 13-18",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 6, 30-34",
+        "citacao" : ""
+      }
+    },
+    "ordinary-18/B" : {
+      "domingo" : "Domingo XVIII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Ex 16, 2-4, 12-15",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 4, 17, 20-24",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 6, 24-35",
+        "citacao" : ""
+      }
+    },
+    "ordinary-19/B" : {
+      "domingo" : "Domingo XIX",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "1Rs 19, 4-8",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 4, 30-5, 2",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 6, 41-51",
+        "citacao" : ""
+      }
+    },
+    "ordinary-21/B" : {
+      "domingo" : "Domingo XXI",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jos 24, 1-2, 15-18",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ef 5, 21-32",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 6, 60-69",
+        "citacao" : ""
+      }
+    },
+    "ordinary-22/B" : {
+      "domingo" : "Domingo XXII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dt 4, 1-2, 6-8",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Tg 1, 17-18, 21-22, 27",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 7, 1-8, 14-15, 21-23",
+        "citacao" : ""
+      }
+    },
+    "ordinary-23/B" : {
+      "domingo" : "Domingo XXIII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Is 35, 4-7",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Tg 2, 1-5",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 7, 31-37",
+        "citacao" : ""
+      }
+    },
+    "ordinary-24/B" : {
+      "domingo" : "Domingo XXIV",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Is 50, 5-9",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Tg 2, 14-18",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 8, 27-35",
+        "citacao" : ""
+      }
+    },
+    "ordinary-25/B" : {
+      "domingo" : "Domingo XXV",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Sb 2, 12, 17-20",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Tg 3, 16-4, 3",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 9, 30-37",
+        "citacao" : ""
+      }
+    },
+    "ordinary-26/B" : {
+      "domingo" : "Domingo XXVI",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Nm 11, 25-29",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Tg 5, 1-6",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 9, 38-43, 45, 47-48",
+        "citacao" : ""
+      }
+    },
+    "ordinary-27/B" : {
+      "domingo" : "Domingo XXVII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Gn 2, 18-24",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 2, 9-11",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 10, 2-16",
+        "citacao" : ""
+      }
+    },
+    "ordinary-28/B" : {
+      "domingo" : "Domingo XXVIII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Sb 7, 7-11",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 4, 12-13",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 10, 17-30",
+        "citacao" : ""
+      }
+    },
+    "ordinary-29/B" : {
+      "domingo" : "Domingo XXIX",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Is 53, 10-11",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 4, 14-16",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 10, 35-45",
+        "citacao" : ""
+      }
+    },
+    "ordinary-30/B" : {
+      "domingo" : "Domingo XXX",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Jr 31, 7-9",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 5, 1-6",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 10, 46-52",
+        "citacao" : ""
+      }
+    },
+    "ordinary-31/B" : {
+      "domingo" : "Domingo XXXI",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dt 6, 2-6",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 7, 23-28",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 12, 28-34",
+        "citacao" : ""
+      }
+    },
+    "ordinary-32/B" : {
+      "domingo" : "Domingo XXXII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "1Rs 17, 10-16",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 9, 24-28",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 12, 38-44",
+        "citacao" : ""
+      }
+    },
+    "ordinary-33/B" : {
+      "domingo" : "Domingo XXXIII",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dn 12, 1-3",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Heb 10, 11-14, 18",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Mc 13, 24-32",
+        "citacao" : ""
+      }
+    },
+    "ordinary-34/B" : {
+      "domingo" : "Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo",
+      "season" : "comum",
+      "primeira" : {
+        "referencia" : "Dn 7, 13-14",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "Ap 1, 5-8",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Jo 18, 33-37",
+        "citacao" : ""
+      }
+    },
+    "advent-1/C" : {
+      "domingo" : "Domingo I",
+      "season" : "advento",
+      "primeira" : {
+        "referencia" : "Jr 33, 14-16",
+        "citacao" : ""
+      },
+      "segunda" : {
+        "referencia" : "1Ts 3, 12-4, 2",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "Lc 21, 25-28, 34-36",
         "citacao" : ""
       }
     }
