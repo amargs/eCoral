@@ -36,14 +36,36 @@ public record RomanCalendar(
             throw new IllegalArgumentException("The calendar response has no day.");
         }
         boolean noReadings = readings == null || readings.isNull();
-        return new RomanCalendar(
-                text(day, "sunday_id"),
-                cycle.toUpperCase(Locale.ROOT),
-                season,
-                text(day, "name"),
-                noReadings ? null : reference(text(readings, "first_reading")),
-                noReadings ? null : reference(text(readings, "second_reading")),
-                noReadings ? null : reference(text(readings, "gospel")));
+        String sundayId = text(day, "sunday_id");
+        String year = cycle.toUpperCase(Locale.ROOT);
+        String primeira = noReadings ? null : reference(text(readings, "first_reading"));
+        String segunda = noReadings ? null : reference(text(readings, "second_reading"));
+        String evangelho = noReadings ? null : reference(text(readings, "gospel"));
+        if (noReadings && "easter-2".equals(sundayId)) {
+            LectionaryReadings known = divineMercy(year);
+            if (known != null) {
+                primeira = known.primeira();
+                segunda = known.segunda();
+                evangelho = known.evangelho();
+            }
+        }
+        return new RomanCalendar(sundayId, year, season, text(day, "name"), primeira, segunda, evangelho);
+    }
+
+    private record LectionaryReadings(String primeira, String segunda, String evangelho) {
+    }
+
+    /**
+     * Divine Mercy Sunday is the only day whose calendar answer has no readings.
+     * These are the second Sunday of Easter in the lectionary.
+     */
+    private static LectionaryReadings divineMercy(String cycle) {
+        return switch (cycle) {
+            case "A" -> new LectionaryReadings("At 2, 42-47", "1Pd 1, 3-9", "Jo 20, 19-31");
+            case "B" -> new LectionaryReadings("At 4, 32-35", "1Jo 5, 1-6", "Jo 20, 19-31");
+            case "C" -> new LectionaryReadings("At 5, 12-16", "Ap 1, 9-11a, 12-13, 17-19", "Jo 20, 19-31");
+            default -> null;
+        };
     }
 
     private static final Pattern BOOK = Pattern.compile("^(?:[1-3]\\s+)?\\p{L}+");

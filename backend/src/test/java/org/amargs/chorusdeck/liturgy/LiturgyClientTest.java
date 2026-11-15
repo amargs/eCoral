@@ -14,6 +14,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LiturgyClientTest {
@@ -283,6 +284,7 @@ class LiturgyClientTest {
             case "2027-05-09" -> sunday("easter-7", "easter");
             case "2027-05-23" -> sunday("trinity", "ordinary");
             case "2027-05-27" -> throw new IOException("The calendar returned nothing.");
+            case "2027-05-30" -> sunday("corpus-christi", "ordinary");
             case "2027-11-21" -> sunday("ordinary-34", "ordinary");
             default -> throw new IOException("unexpected " + date);
         });
@@ -292,6 +294,8 @@ class LiturgyClientTest {
         assertNamed(client.load(LocalDate.of(2027, 5, 23), file),
                 "Solenidade da Santíssima Trindade", "comum");
         assertNamed(client.load(LocalDate.of(2027, 5, 27), file),
+                "Solenidade do Santíssimo Corpo e Sangue de Cristo", "comum");
+        assertNamed(client.load(LocalDate.of(2027, 5, 30), file),
                 "Solenidade do Santíssimo Corpo e Sangue de Cristo", "comum");
         assertNamed(client.load(LocalDate.of(2027, 11, 21), file),
                 "Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo", "comum");
@@ -468,6 +472,67 @@ class LiturgyClientTest {
         assertEquals("Bem-aventurados os pobres", kept.evangelho().citacao());
         assertEquals("Mt 5, 1-12a", kept.evangelho().referencia());
         assertNull(library.stored(LocalDate.of(2026, 11, 1)));
+    }
+
+    @Test
+    void divineMercyKeepsTheEasterReadingsTheCalendarOmits() throws IOException {
+        String[][] years = {
+                {"A", "At 2, 42-47", "1Pd 1, 3-9", "Jo 20, 19-31"},
+                {"B", "At 4, 32-35", "1Jo 5, 1-6", "Jo 20, 19-31"},
+                {"C", "At 5, 12-16", "Ap 1, 9-11a, 12-13, 17-19", "Jo 20, 19-31"},
+        };
+        for (String[] year : years) {
+            RomanCalendar calendar = RomanCalendar.parse(divineMercy(year[0]));
+            assertEquals(year[1], calendar.primeira(), year[0]);
+            assertEquals(year[2], calendar.segunda(), year[0]);
+            assertEquals(year[3], calendar.evangelho(), year[0]);
+        }
+
+        Path file = Files.createTempDirectory("sundays").resolve(SundayLibrary.FILE_NAME);
+        Files.writeString(file, """
+                {
+                  "dates": { "2027-04-04": "easter-2/B" },
+                  "sundays": {
+                    "easter-2/B": {
+                      "domingo": "Domingo II",
+                      "season": "pascoa",
+                      "primeira": { "referencia": "", "citacao": "" },
+                      "salmo": "",
+                      "evangelho": { "referencia": "", "citacao": "" }
+                    }
+                  }
+                }
+                """);
+        LiturgyDay day = new SundayLibrary(file).resolve(LocalDate.of(2027, 4, 4), RomanCalendar.parse(divineMercy("B")));
+        assertEquals("At 4, 32-35", day.primeira().referencia());
+        assertEquals("1Jo 5, 1-6", day.segunda().referencia());
+        assertEquals("Jo 20, 19-31", day.evangelho().referencia());
+
+        RomanCalendar given = RomanCalendar.parse("""
+                {
+                  "day": { "sunday_id": "easter-2", "sunday_cycle": "B", "season": "easter" },
+                  "readings": { "first_reading": "Acts 4:32-35", "second_reading": "1 Jn 5:1-6", "gospel": "Jn 20:19-31" }
+                }
+                """);
+        assertEquals("At 4, 32-35", given.primeira());
+        assertNull(RomanCalendar.parse(day("ferial", null, "ordinary", "ordinary-29")).primeira());
+        assertThrows(IllegalArgumentException.class, () -> new SundayLibrary(file).resolve(
+                LocalDate.of(2026, 10, 18),
+                RomanCalendar.parse(day("ferial", null, "ordinary", "ordinary-29"))));
+    }
+
+    private static String divineMercy(String cycle) {
+        return """
+                {
+                  "day": {
+                    "name": "Divine Mercy Sunday",
+                    "season": "easter",
+                    "sunday_cycle": "%s",
+                    "sunday_id": "easter-2"
+                  },
+                  "readings": null
+                }
+                """.formatted(cycle);
     }
 
     @Test

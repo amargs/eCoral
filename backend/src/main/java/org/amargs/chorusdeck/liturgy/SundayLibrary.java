@@ -384,10 +384,14 @@ public final class SundayLibrary {
         return sunday;
     }
 
-    private static void fillBlankReferences(ObjectNode sunday, RomanCalendar calendar) {
+    private void fillBlankReferences(ObjectNode sunday, RomanCalendar calendar) {
         fillRef(sunday, "primeira", calendar.primeira());
-        if (calendar.segunda() != null) {
-            fillRef(sunday, "segunda", calendar.segunda());
+        if (calendar.segunda() != null && !calendar.segunda().isBlank()) {
+            if (!(sunday.get("segunda") instanceof ObjectNode)) {
+                sunday.set("segunda", reading(calendar.segunda()));
+            } else {
+                fillRef(sunday, "segunda", calendar.segunda());
+            }
         }
         fillRef(sunday, "evangelho", calendar.evangelho());
     }
@@ -559,6 +563,7 @@ public final class SundayLibrary {
             case "easter-sunday" -> "Domingo de Páscoa";
             case "easter-7" -> "Solenidade da Ascensão do Senhor";
             case "trinity" -> "Solenidade da Santíssima Trindade";
+            case "corpus-christi" -> CORPUS_CHRISTI;
             case "ordinary-34" -> "Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo";
             case "holy-family" -> "Festa da Sagrada Família de Jesus, Maria e José";
             case "epiphany" -> "Solenidade da Epifania do Senhor";
