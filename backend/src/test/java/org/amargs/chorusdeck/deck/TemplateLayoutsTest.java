@@ -253,13 +253,13 @@ class TemplateLayoutsTest {
         try (XMLSlideShow ppt = open(out)) {
             assertEquals(6, ppt.getSlides().size());
             assertEquals("Capa", ppt.getSlides().get(0).getSlideLayout().getName());
-            assertEquals("XXVIII Domingo", textShape(ppt.getSlides().get(0), "Domingo").getText());
+            assertEquals("Domingo XXVIII", textShape(ppt.getSlides().get(0), "Domingo").getText());
             assertEquals("«frase»", textShape(ppt.getSlides().get(0), "Frase").getText());
             XSLFTextShape domingoShape = textShape(ppt.getSlides().get(0), "Domingo");
             XSLFTextRun domingo = domingoShape.getTextParagraphs().get(0).getTextRuns().get(0);
             assertTrue(domingo.isBold());
             assertEquals("Playfair Display", domingo.getFontFamily());
-            assertEquals(6_600, fontSize(domingoShape));
+            assertEquals(8_000, fontSize(domingoShape));
             assertEquals("Tempo Comum · Ano A", textShape(ppt.getSlides().get(0), "Tempo").getText());
             assertEquals(TemplateLayouts.ORDINARY_TITLE, ppt.getSlides().get(1).getSlideLayout().getName());
             assertEquals(TemplateLayouts.LYRICS, ppt.getSlides().get(2).getSlideLayout().getName());
@@ -759,7 +759,7 @@ class TemplateLayoutsTest {
                   "mode": "mass",
                   "season": "comum",
                   "ano": "A",
-                  "domingo": "XXVIII Domingo",
+                  "domingo": "Domingo XXVIII",
                   "frase": "frase",
                   "versiculo": "Mt 1, 1",
                   "songs": { "entrada": "2", "final": "1" },
@@ -808,7 +808,7 @@ class TemplateLayoutsTest {
         Path yaml = massFile("""
                 season: comum
                 ano: A
-                domingo: XXVIII Domingo
+                domingo: Domingo XXVIII
                 frase: frase
                 versiculo: Mt 1, 1
                 songs:
@@ -931,7 +931,7 @@ class TemplateLayoutsTest {
         Path out = Files.createTempFile("chorus-deck", ".pptx");
         AppConfig config = new AppConfig(Path.of("unused.pptx"), indexFile(), template(), out);
         new DeckService().generate(config, new DeckService.Selection.Ids(List.of(2)), new Cover(
-                "quaresma", "Capa - Domingo IV Quaresma", "IV Domingo da Quaresma", "frase", "Jo 9, 1-41", "B"));
+                "quaresma", "Capa - Domingo IV Quaresma", "Domingo IV da Quaresma", "frase", "Jo 9, 1-41", "B"));
 
         try (XMLSlideShow ppt = open(out)) {
             XSLFSlide cover = ppt.getSlides().get(0);
@@ -1005,7 +1005,7 @@ class TemplateLayoutsTest {
     }
 
     private static Cover cover(String season) {
-        return new Cover(season, null, "XXVIII Domingo", "frase", "Mt 25, 14-30", "A");
+        return new Cover(season, null, "Domingo XXVIII", "frase", "Mt 25, 14-30", "A");
     }
 
     private static java.awt.geom.Rectangle2D picturePlaceholderAnchor(XSLFSlide slide) {

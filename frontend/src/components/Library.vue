@@ -392,8 +392,9 @@ async function saveSunday() {
     }
     const index = sundays.value.findIndex((row) => row.key === payload.key)
     if (index >= 0) sundays.value[index] = payload
+    const label = sunday.value.ano ? `${sunday.value.name} · Ano ${sunday.value.ano}` : sunday.value.name
     sunday.value = null
-    savedMessage.value = 'Domingo guardado.'
+    savedMessage.value = label ? `Domingo guardado. ${label}.` : 'Domingo guardado.'
     savedSong.value = false
     savedNotice.value = true
     await loadSundays()
@@ -876,9 +877,9 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
-    <div v-if="savedNotice" class="modal-backdrop" @click.self="dismissSaved">
+    <div v-if="savedNotice" class="modal-backdrop" @click.self="savedSong && dismissSaved()">
       <div class="modal" :class="{ 'confirm leave-prompt': savedSong }" role="dialog" aria-modal="true" aria-labelledby="song-saved">
-        <button class="icon close" type="button" aria-label="Fechar" @click="dismissSaved">
+        <button v-if="savedSong" class="icon close" type="button" aria-label="Fechar" @click="dismissSaved">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>

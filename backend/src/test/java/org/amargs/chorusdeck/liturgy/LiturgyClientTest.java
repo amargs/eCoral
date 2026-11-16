@@ -340,7 +340,7 @@ class LiturgyClientTest {
         List<SundayLibrary.SundayEntry> listed = new SundayLibrary(file).list();
         assertEquals(175, listed.size());
         assertEquals("advent-1/A", listed.get(0).key());
-        assertEquals("I Domingo do Advento", listed.get(0).name());
+        assertEquals("Domingo I do Advento", listed.get(0).name());
         SundayLibrary.SundayEntry ordinary = listed.stream()
                 .filter(entry -> entry.key().equals("ordinary-29/A")).findFirst().orElseThrow();
         SundayLibrary.SundayEntry lent = listed.stream()
