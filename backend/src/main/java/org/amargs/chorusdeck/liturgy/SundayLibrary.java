@@ -37,6 +37,29 @@ public final class SundayLibrary {
             throw new IllegalArgumentException("The calendar response has no Sunday.");
         }
         load();
+        if ("corpus-christi".equals(calendar.sundayId())) {
+            String local = LiturgicalCalendar.sundayKey(date);
+            if (local != null && !local.startsWith("corpus-christi")) {
+                dates().put(date.toString(), local);
+                save();
+                Lectionary.Entry entry = Lectionary.find(local);
+                ObjectNode kept = (ObjectNode) sundays().get(local);
+                if (kept != null && missingReferences(kept).isEmpty()) {
+                    return day(date, entry.ano(), kept);
+                }
+                return new LiturgyDay(
+                        date,
+                        entry.domingo(),
+                        entry.season(),
+                        entry.cover(),
+                        entry.ano(),
+                        new LiturgyDay.Reading("", ""),
+                        new LiturgyDay.Reading("", ""),
+                        "",
+                        new LiturgyDay.Reading("", ""),
+                        null);
+            }
+        }
         String key = calendar.key();
         dates().put(date.toString(), key);
         ObjectNode sunday = (ObjectNode) sundays().get(key);

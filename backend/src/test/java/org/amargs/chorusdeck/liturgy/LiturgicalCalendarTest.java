@@ -52,6 +52,12 @@ class LiturgicalCalendarTest {
     }
 
     @Test
+    void corpusChristiStaysOnThursday() {
+        assertEquals("corpus-christi/B", LiturgicalCalendar.sundayKey(LocalDate.parse("2027-05-27")));
+        assertEquals("ordinary-9/B", LiturgicalCalendar.sundayKey(LocalDate.parse("2027-05-30")));
+    }
+
+    @Test
     void adventOpensTheNextYear() {
         List<LiturgicalCalendar.Celebration> before = LiturgicalCalendar.yearOf(LocalDate.parse("2026-11-08"));
         assertFalse(contains(before, LocalDate.parse("2026-11-29"), "advent-1/B"));

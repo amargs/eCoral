@@ -295,8 +295,11 @@ class LiturgyClientTest {
                 "Solenidade da Santíssima Trindade", "comum");
         assertNamed(client.load(LocalDate.of(2027, 5, 27), file),
                 "Solenidade do Santíssimo Corpo e Sangue de Cristo", "comum");
-        assertNamed(client.load(LocalDate.of(2027, 5, 30), file),
-                "Solenidade do Santíssimo Corpo e Sangue de Cristo", "comum");
+        LiturgyDay ordinary = client.load(LocalDate.of(2027, 5, 30), file);
+        assertEquals("Domingo IX", ordinary.domingo());
+        assertEquals("comum", ordinary.seasonKey());
+        assertEquals("ordinary-9/B",
+                new ObjectMapper().readTree(file.toFile()).get("dates").get("2027-05-30").asText());
         assertNamed(client.load(LocalDate.of(2027, 11, 21), file),
                 "Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo", "comum");
         assertFalse(SundayLibrary.solemnityGold("Domingo XXIX"));

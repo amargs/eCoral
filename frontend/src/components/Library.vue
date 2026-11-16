@@ -96,7 +96,27 @@ const sundayFiltersActive = computed(() =>
   years.B !== (currentCycle === 'B') ||
   years.C !== (currentCycle === 'C'))
 
-const SEASON_ORDER = ['advento', 'natal', 'quaresma', 'ramos', 'pascoa', 'pentecostes', 'comum']
+const SEASON_ORDER = ['advento', 'natal', 'quaresma', 'pascoa', 'comum']
+
+function listSeason(day) {
+  if (day?.season === 'ramos') return 'quaresma'
+  if (day?.season === 'pentecostes') return 'pascoa'
+  return day?.season || ''
+}
+
+function closesSeason(day) {
+  if (!day?.solemnity || day.key === 'christmas') return false
+  const key = String(day.key || '')
+  if (key.startsWith('trinity') || key.startsWith('corpus-christi')) return true
+  return !day.ano
+}
+
+function bySeasonPlace(a, b) {
+  const end = (closesSeason(a) ? 1 : 0) - (closesSeason(b) ? 1 : 0)
+  if (end) return end
+  const byPlace = (Number(a.place) || 0) - (Number(b.place) || 0)
+  return byPlace || liturgicalKey(a) - liturgicalKey(b)
+}
 
 const visibleSundays = computed(() => {
   const q = sundayQuery.value.trim().toLocaleLowerCase('pt')
@@ -119,10 +139,10 @@ const visibleSundays = computed(() => {
     copy.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt'))
   } else if (sundayOrder.value === 'season') {
     copy.sort((a, b) => {
-      const left = SEASON_ORDER.indexOf(a.season)
-      const right = SEASON_ORDER.indexOf(b.season)
+      const left = SEASON_ORDER.indexOf(listSeason(a))
+      const right = SEASON_ORDER.indexOf(listSeason(b))
       const bySeason = (left < 0 ? 99 : left) - (right < 0 ? 99 : right)
-      return bySeason || liturgicalKey(a) - liturgicalKey(b)
+      return bySeason || bySeasonPlace(a, b)
     })
   } else {
     copy.sort((a, b) => liturgicalKey(a) - liturgicalKey(b))
@@ -158,7 +178,7 @@ const sundayGroups = computed(() => {
   if (sundayOrder.value === 'name') return [{ id: 'name', label: '', days }]
   const buckets = new Map()
   for (const day of days) {
-    const id = day.season || ''
+    const id = listSeason(day)
     if (!buckets.has(id)) buckets.set(id, [])
     buckets.get(id).push(day)
   }
@@ -171,15 +191,12 @@ const sundayGroups = computed(() => {
     .map((id) => ({
       id: id || 'season',
       label: seasonName(id),
-      days: buckets.get(id).slice().sort((a, b) => {
-        const byPlace = (Number(a.place) || 0) - (Number(b.place) || 0)
-        return byPlace || liturgicalKey(a) - liturgicalKey(b)
-      }),
+      days: buckets.get(id).slice().sort(bySeasonPlace),
     }))
 })
 
 function showSeason(day) {
-  return sundayOrder.value === 'name' && !!seasonName(day.season)
+  return sundayOrder.value === 'name' && !!seasonName(listSeason(day))
 }
 
 function showYear(day) {
@@ -394,7 +411,7 @@ async function saveSunday() {
     if (index >= 0) sundays.value[index] = payload
     const label = sunday.value.ano ? `${sunday.value.name} · Ano ${sunday.value.ano}` : sunday.value.name
     sunday.value = null
-    savedMessage.value = label ? `Domingo guardado. ${label}.` : 'Domingo guardado.'
+    savedMessage.value = label ? `${label} guardado.` : 'Leituras guardadas.'
     savedSong.value = false
     savedNotice.value = true
     await loadSundays()
@@ -850,7 +867,7 @@ onUnmounted(() => {
                 <span class="sunday-label">
                   <span>{{ day.name }}</span>
                   <span v-if="showSeason(day) || showYear(day)" class="sunday-meta">
-                    <template v-if="showSeason(day)">{{ seasonName(day.season) }}</template><template v-if="showSeason(day) && showYear(day)"> · </template><template v-if="showYear(day)">Ano {{ day.ano }}</template>
+                    <template v-if="showSeason(day)">{{ seasonName(listSeason(day)) }}</template><template v-if="showSeason(day) && showYear(day)"> · </template><template v-if="showYear(day)">Ano {{ day.ano }}</template>
                   </span>
                   <span v-if="day.incomplete" class="sunday-blanks">{{ blankReadings(day) }}</span>
                   <span v-else class="sunday-state">preenchido</span>
