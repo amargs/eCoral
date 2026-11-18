@@ -2228,7 +2228,16 @@ input:not([type="checkbox"]):not([type="radio"])::placeholder {
   position: static;
 }
 
-.catalog-list > .panel {
+.catalog-list > .panel,
+.catalog-list > .catalog-stage > .panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page.catalog-list > .catalog-stage {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
@@ -2377,6 +2386,12 @@ input:not([type="checkbox"]):not([type="radio"])::placeholder {
 
 .sunday-lead {
   margin: -0.55rem 0 1.25rem;
+}
+
+.sunday-year {
+  color: var(--muted);
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .sunday-meta,

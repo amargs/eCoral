@@ -35,7 +35,7 @@ const root = ref(null)
 let songScroll = 0
 const sundays = ref([])
 const sundayQuery = ref('')
-const sundayOrder = ref('liturgical')
+const sundayOrder = ref('season')
 const sundayFill = ref('all')
 const sundayKind = ref('all')
 const currentCycle = liturgicalCycle()
@@ -89,7 +89,7 @@ const readingsOpen = computed(() => {
 
 const sundayFiltersActive = computed(() =>
   sundayQuery.value.trim() !== '' ||
-  sundayOrder.value !== 'liturgical' ||
+  sundayOrder.value !== 'season' ||
   sundayFill.value !== 'all' ||
   sundayKind.value !== 'all' ||
   years.A !== (currentCycle === 'A') ||
@@ -135,9 +135,7 @@ const visibleSundays = computed(() => {
     return true
   })
   const copy = rows.slice()
-  if (sundayOrder.value === 'name') {
-    copy.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt'))
-  } else if (sundayOrder.value === 'season') {
+  if (sundayOrder.value === 'season') {
     copy.sort((a, b) => {
       const left = SEASON_ORDER.indexOf(listSeason(a))
       const right = SEASON_ORDER.indexOf(listSeason(b))
@@ -145,7 +143,7 @@ const visibleSundays = computed(() => {
       return bySeason || bySeasonPlace(a, b)
     })
   } else {
-    copy.sort((a, b) => liturgicalKey(a) - liturgicalKey(b))
+    copy.sort((a, b) => (Number(a.place) || 0) - (Number(b.place) || 0) || liturgicalKey(a) - liturgicalKey(b))
   }
   return copy
 })
@@ -164,8 +162,10 @@ function blankReadings(day) {
   if (!String(day.segunda || '').trim()) names.push('Segunda leitura')
   if (day.lenten && !String(day.louvor || '').trim()) names.push('Estrofe da aclamação')
   if (!String(day.evangelho || '').trim()) names.push('Evangelho')
-  if (names.length < 2) return names[0] || 'por preencher'
-  return `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`
+  const line = names.length < 2
+    ? (names[0] || 'por preencher')
+    : `${names.slice(0, -1).join(', ')} e ${names[names.length - 1]}`
+  return `Em falta: ${line}`
 }
 
 const singleYear = computed(() => {
@@ -175,29 +175,34 @@ const singleYear = computed(() => {
 
 const sundayGroups = computed(() => {
   const days = visibleSundays.value
-  if (sundayOrder.value === 'name') return [{ id: 'name', label: '', days }]
-  const buckets = new Map()
-  for (const day of days) {
-    const id = listSeason(day)
-    if (!buckets.has(id)) buckets.set(id, [])
-    buckets.get(id).push(day)
+  if (sundayOrder.value === 'season') {
+    const buckets = new Map()
+    for (const day of days) {
+      const id = listSeason(day)
+      if (!buckets.has(id)) buckets.set(id, [])
+      buckets.get(id).push(day)
+    }
+    return [...buckets.keys()]
+      .sort((a, b) => {
+        const left = SEASON_ORDER.indexOf(a)
+        const right = SEASON_ORDER.indexOf(b)
+        return (left < 0 ? 99 : left) - (right < 0 ? 99 : right)
+      })
+      .map((id) => ({
+        id: id || 'season',
+        label: seasonName(id),
+        days: buckets.get(id).slice().sort(bySeasonPlace),
+      }))
   }
-  return [...buckets.keys()]
-    .sort((a, b) => {
-      const left = SEASON_ORDER.indexOf(a)
-      const right = SEASON_ORDER.indexOf(b)
-      return (left < 0 ? 99 : left) - (right < 0 ? 99 : right)
-    })
-    .map((id) => ({
-      id: id || 'season',
-      label: seasonName(id),
-      days: buckets.get(id).slice().sort(bySeasonPlace),
-    }))
+  return ['A', 'B', 'C'].filter((year) => years[year]).flatMap((year) => {
+    const grouped = days
+      .filter((day) => !day.ano || day.ano === year)
+      .slice()
+      .sort((a, b) => (Number(a.place) || 0) - (Number(b.place) || 0))
+    if (!grouped.length) return []
+    return [{ id: year, label: `Ano ${year}`, days: grouped }]
+  })
 })
-
-function showSeason(day) {
-  return sundayOrder.value === 'name' && !!seasonName(listSeason(day))
-}
 
 function showYear(day) {
   return !!day.ano && !singleYear.value
@@ -300,7 +305,7 @@ async function loadSundays() {
 
 function clearSundayFilters() {
   sundayQuery.value = ''
-  sundayOrder.value = 'liturgical'
+  sundayOrder.value = 'season'
   sundayFill.value = 'all'
   sundayKind.value = 'all'
   years.A = currentCycle === 'A'
@@ -340,15 +345,18 @@ function openSunday(day) {
   showSunday(day)
 }
 
+function restoreSundayScroll() {
+  nextTick(() => {
+    if (sundayList.value) sundayList.value.scrollTop = sundayScroll
+  })
+}
+
 function closeSunday() {
   sunday.value = null
   leavePrompt.value = false
   error.value = ''
-  loadSundays().then(() => {
-    nextTick(() => {
-      if (sundayList.value) sundayList.value.scrollTop = sundayScroll
-    })
-  })
+  loadSundays()
+  restoreSundayScroll()
 }
 
 function askToLeave() {
@@ -414,7 +422,9 @@ async function saveSunday() {
     savedMessage.value = label ? `${label} guardado.` : 'Leituras guardadas.'
     savedSong.value = false
     savedNotice.value = true
+    restoreSundayScroll()
     await loadSundays()
+    restoreSundayScroll()
   } catch (e) {
     error.value = failureMessage(e, 'Não foi possível guardar o domingo.')
   } finally {
@@ -663,12 +673,6 @@ onUnmounted(() => {
         Voltar
       </button>
     </header>
-    <div v-if="lectionary && sunday" class="sunday-lead">
-      <p class="sunday-title">{{ sunday.name }}<template v-if="sunday.ano"> · Ano {{ sunday.ano }}</template></p>
-      <p class="sunday-note">
-        Estas referências/citações serão incluídas nas apresentações do respectivo domingo/solenidade. Alterar nesta secção irá persistir a nova referência em todas as celebrações futuras. Para modificar apenas numa celebração em particular, efetue a substituição na secção "Capas e leituras" da apresentação.
-      </p>
-    </div>
     <section v-if="!lectionary && editing" class="panel catalog-editor">
       <h2>{{ songId == null ? 'Novo cântico' : 'Editar cântico' }}</h2>
       <div class="catalog-fields">
@@ -748,7 +752,37 @@ onUnmounted(() => {
       </div>
       <p v-if="error" class="status error">{{ error }}</p>
     </section>
-    <section v-else-if="lectionary && sunday" class="panel catalog-editor">
+    <section v-else-if="!lectionary" class="panel">
+      <div class="panel-head">
+        <input v-model="query" class="search" type="search" placeholder="Título ou número" />
+        <button class="primary" type="button" @click="startNew">Novo cântico</button>
+      </div>
+      <ul ref="songList" class="songs">
+          <li v-for="song in visible" :key="song.id">
+            <button type="button" class="catalog-song" @click="openSong(song)">
+              <span class="song-label">
+                <span class="book-badge">{{ song.bookId || '#' }}</span>
+                <span class="song-name">
+                  {{ song.title }}
+                  <span v-clip-title class="title-alt">{{ song.titleAlt ? `(${song.titleAlt})` : '' }}</span>
+                </span>
+              </span>
+              <span v-if="!song.hasVerses" class="missing">sem letra</span>
+              <span v-else-if="!song.bookId" class="missing">sem número</span>
+            </button>
+          </li>
+        </ul>
+      <p v-if="error" class="status error" role="alert">{{ error }}</p>
+    </section>
+    <div v-if="lectionary" class="catalog-stage">
+    <div v-if="sunday" class="sunday-view">
+      <div class="sunday-lead">
+        <p class="sunday-title">{{ sunday.name }}<template v-if="sunday.ano"> · Ano {{ sunday.ano }}</template></p>
+        <p class="sunday-note">
+          Estas referências/citações serão incluídas nas apresentações do respectivo domingo/solenidade. Alterar nesta secção irá persistir a nova referência em todas as celebrações futuras. Para modificar apenas numa celebração em particular, efetue a substituição na secção "Capas e leituras" da apresentação.
+        </p>
+      </div>
+    <section class="panel catalog-editor">
       <h2>Leituras</h2>
       <div class="readings">
         <div class="reading">
@@ -792,29 +826,8 @@ onUnmounted(() => {
       </div>
       <p v-if="error" class="status error" role="alert">{{ error }}</p>
     </section>
-    <section v-else-if="!lectionary" class="panel">
-      <div class="panel-head">
-        <input v-model="query" class="search" type="search" placeholder="Título ou número" />
-        <button class="primary" type="button" @click="startNew">Novo cântico</button>
-      </div>
-      <ul ref="songList" class="songs">
-          <li v-for="song in visible" :key="song.id">
-            <button type="button" class="catalog-song" @click="openSong(song)">
-              <span class="song-label">
-                <span class="book-badge">{{ song.bookId || '#' }}</span>
-                <span class="song-name">
-                  {{ song.title }}
-                  <span v-clip-title class="title-alt">{{ song.titleAlt ? `(${song.titleAlt})` : '' }}</span>
-                </span>
-              </span>
-              <span v-if="!song.hasVerses" class="missing">sem letra</span>
-              <span v-else-if="!song.bookId" class="missing">sem número</span>
-            </button>
-          </li>
-        </ul>
-      <p v-if="error" class="status error" role="alert">{{ error }}</p>
-    </section>
-    <section v-else class="panel">
+    </div>
+    <section v-show="!sunday" class="panel">
         <div class="sunday-filters">
           <input v-model="sundayQuery" class="search" type="search" placeholder="Nome do domingo ou solenidade" aria-label="Nome do domingo ou solenidade" />
           <div class="year-toggles" role="group" aria-label="Anos">
@@ -823,25 +836,24 @@ onUnmounted(() => {
             <button type="button" :aria-pressed="years.C" @click="years.C = !years.C">Ano C</button>
           </div>
           <label>
-            <span>Leituras</span>
+            <span>Estado</span>
             <span class="select-size">
-              <select v-model="sundayFill" aria-label="Leituras">
-                <option value="all">Todas</option>
+              <select v-model="sundayFill" aria-label="Estado">
+                <option value="all">Todos</option>
                 <option value="empty">Por preencher</option>
-                <option value="filled">Preenchidas</option>
+                <option value="filled">Preenchido</option>
               </select>
               <span aria-hidden="true">Por preencher</span>
             </span>
           </label>
           <label>
-            <span>Ordem</span>
+            <span>Agrupar</span>
             <span class="select-size">
-              <select v-model="sundayOrder" aria-label="Ordem">
+              <select v-model="sundayOrder" aria-label="Agrupar">
+                <option value="season">Tempo litúrgico</option>
                 <option value="liturgical">Ano litúrgico</option>
-                <option value="name">Nome</option>
-                <option value="season">Tempo</option>
               </select>
-              <span aria-hidden="true">Ano litúrgico</span>
+              <span aria-hidden="true">Tempo litúrgico</span>
             </span>
           </label>
           <label>
@@ -861,14 +873,11 @@ onUnmounted(() => {
             <li v-if="group.label" class="sunday-group">
               <h2>{{ group.label }}</h2>
             </li>
-            <li v-for="day in group.days" :key="day.key">
+            <li v-for="day in group.days" :key="`${group.id}-${day.key}`">
               <button type="button" class="catalog-song" @click="openSunday(day)">
                 <span class="mark" :class="{ filled: !day.incomplete }" aria-hidden="true"></span>
                 <span class="sunday-label">
-                  <span>{{ day.name }}</span>
-                  <span v-if="showSeason(day) || showYear(day)" class="sunday-meta">
-                    <template v-if="showSeason(day)">{{ seasonName(listSeason(day)) }}</template><template v-if="showSeason(day) && showYear(day)"> · </template><template v-if="showYear(day)">Ano {{ day.ano }}</template>
-                  </span>
+                  <span>{{ day.name }}<span v-if="showYear(day)" class="sunday-year"> · Ano {{ day.ano }}</span></span>
                   <span v-if="day.incomplete" class="sunday-blanks">{{ blankReadings(day) }}</span>
                   <span v-else class="sunday-state">preenchido</span>
                 </span>
@@ -885,6 +894,7 @@ onUnmounted(() => {
           <button v-if="sundayFiltersActive" type="button" @click="clearSundayFilters">Limpar filtros</button>
         </div>
     </section>
+    </div>
     <div v-if="leavePrompt" class="modal-backdrop" @click.self="stayEditing">
       <div class="modal confirm leave-prompt" role="dialog" aria-modal="true" aria-labelledby="leave-changes">
         <p id="leave-changes">Há alterações por guardar. Deseja descartá-las?</p>
