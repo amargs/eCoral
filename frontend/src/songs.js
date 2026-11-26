@@ -51,16 +51,16 @@ export function songControlName(action, song) {
 
 export const MOMENTS = [
   { id: 'entrada', label: 'Entrada' },
-  { id: 'kyrie', label: 'Kyrie' },
+  { id: 'ritoPenitencial', label: 'Rito Penitencial' },
   { id: 'gloria', label: 'Glória' },
   { id: 'aleluia', label: 'Aclamação' },
   { id: 'dons', label: 'Apresentação dos dons' },
   { id: 'santo', label: 'Santo' },
   { id: 'paiNosso', label: 'Pai Nosso' },
   { id: 'cordeiro', label: 'Cordeiro' },
-  { id: 'comunhao', label: 'Cântico de comunhão' },
+  { id: 'comunhao', label: 'Comunhão' },
   { id: 'acaoDeGracas', label: 'Ação de graças' },
-  { id: 'final', label: 'Cântico final' },
+  { id: 'final', label: 'Final' },
 ]
 
 export const REPERTOIRE = [

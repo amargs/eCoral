@@ -21,7 +21,7 @@ public record MassRequest(
         boolean longCreed,
         String oracao,
         String entrada,
-        String kyrie,
+        String ritoPenitencial,
         String gloria,
         String aleluia,
         String dons,
@@ -47,7 +47,7 @@ public record MassRequest(
             "songs", "leituras", "opcoes");
 
     private static final Set<String> MOMENTS = Set.of(
-            "entrada", "kyrie", "gloria", "aleluia", "dons", "santo", "paiNosso", "cordeiro",
+            "entrada", "ritoPenitencial", "gloria", "aleluia", "dons", "santo", "paiNosso", "cordeiro",
             "comunhao", "acaoDeGracas", "final");
 
     private static final Set<String> LEITURAS = Set.of("primeira", "segunda", "salmo", "evangelho", "louvor");
@@ -56,7 +56,7 @@ public record MassRequest(
             "credo", "oracao", "interval", "intervalImage", "intervalText");
 
     private static final Map<String, String> GROUPS = Map.ofEntries(
-            Map.entry("entrada", "songs"), Map.entry("kyrie", "songs"), Map.entry("gloria", "songs"),
+            Map.entry("entrada", "songs"), Map.entry("ritoPenitencial", "songs"), Map.entry("gloria", "songs"),
             Map.entry("aleluia", "songs"), Map.entry("dons", "songs"), Map.entry("santo", "songs"),
             Map.entry("paiNosso", "songs"), Map.entry("cordeiro", "songs"), Map.entry("comunhao", "songs"),
             Map.entry("acaoDeGracas", "songs"), Map.entry("final", "songs"),
@@ -104,7 +104,7 @@ public record MassRequest(
                 longCreed,
                 text(opcoes, "oracao"),
                 text(songs, "entrada"),
-                text(songs, "kyrie"),
+                text(songs, "ritoPenitencial"),
                 text(songs, "gloria"),
                 text(songs, "aleluia"),
                 text(songs, "dons"),
@@ -134,7 +134,7 @@ public record MassRequest(
                     "accent must be accent1, accent2, accent3, accent4, accent5, or accent6.");
         }
         return new MassRequest(
-                cover, interval, longCreed, oracao, entrada, kyrie, gloria, aleluia, dons, santo,
+                cover, interval, longCreed, oracao, entrada, ritoPenitencial, gloria, aleluia, dons, santo,
                 paiNosso, cordeiro, comunhao, acaoDeGracas, finalSong, primeira, segunda, salmo, evangelho, louvor,
                 date, liturgy, scheme);
     }
@@ -172,7 +172,7 @@ public record MassRequest(
         Cover next = new Cover(
                 cover.season(), layout, cover.domingo(), cover.frase(), cover.versiculo(), cover.ano(), cover.header());
         return new MassRequest(
-                next, interval, longCreed, oracao, entrada, kyrie, gloria, aleluia, dons, santo,
+                next, interval, longCreed, oracao, entrada, ritoPenitencial, gloria, aleluia, dons, santo,
                 paiNosso, cordeiro, comunhao, acaoDeGracas, finalSong, primeira, segunda, salmo, evangelho, louvor,
                 date, liturgy, accent);
     }
@@ -186,7 +186,7 @@ public record MassRequest(
             return this;
         }
         return new MassRequest(
-                cover, interval, longCreed, oracao, entrada, kyrie, gloria, aleluia, dons, santo,
+                cover, interval, longCreed, oracao, entrada, ritoPenitencial, gloria, aleluia, dons, santo,
                 paiNosso, cordeiro, comunhao, acaoDeGracas, finalSong, primeira, segunda, salmo, evangelho, louvor,
                 date, nextDay, accent);
     }
@@ -204,7 +204,7 @@ public record MassRequest(
             return this;
         }
         return new MassRequest(
-                next, interval, longCreed, oracao, entrada, kyrie, gloria, aleluia, dons, santo,
+                next, interval, longCreed, oracao, entrada, ritoPenitencial, gloria, aleluia, dons, santo,
                 paiNosso, cordeiro, comunhao, acaoDeGracas, finalSong, primeira, segunda, salmo, evangelho, louvor,
                 date, nextDay, accent);
     }
@@ -232,7 +232,7 @@ public record MassRequest(
 
     private MassRequest copy(LiturgyDay filled) {
         return new MassRequest(
-                Cover.from(filled), interval, longCreed, oracao, entrada, kyrie, gloria, aleluia, dons, santo,
+                Cover.from(filled), interval, longCreed, oracao, entrada, ritoPenitencial, gloria, aleluia, dons, santo,
                 paiNosso, cordeiro, comunhao, acaoDeGracas, finalSong, primeira, segunda, salmo, evangelho, louvor,
                 filled.date(), filled, accent);
     }

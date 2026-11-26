@@ -291,7 +291,7 @@ public final class DeckService {
             deck.slides++;
             deck.interval();
             deck.song("entrada", mass.entrada(), true);
-            deck.song("kyrie", mass.kyrie(), true);
+            deck.song("ritoPenitencial", mass.ritoPenitencial(), true);
             if (!season.omitsGloria()) {
                 if (mass.gloria() != null) {
                     deck.song("gloria", mass.gloria(), true);

@@ -37,7 +37,7 @@ public record SongCfg(
             "comum", "advento", "natal", "quaresma", "ramos", "pascoa", "pentecostes");
 
     public static final List<String> MOMENTS = List.of(
-            "entrada", "kyrie", "gloria", "aleluia", "dons", "santo", "paiNosso",
+            "entrada", "ritoPenitencial", "gloria", "aleluia", "dons", "santo", "paiNosso",
             "cordeiro", "comunhao", "acaoDeGracas", "final");
 
     public static final List<String> REPERTOIRE = List.of("escutismo", "taize", "infancia", "jovens", "oracao");
