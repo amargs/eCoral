@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -143,6 +144,39 @@ class SongCatalogTest {
 
         ObjectNode cleared = body(bySunday.id(), "Louvor a vós", "L1", List.of("Ano A", "Ano B"));
         assertNull(SongCatalog.save(List.of(bySunday), cleared).song().verseSundays());
+    }
+
+    @Test
+    void marksAreStoredOnTheSongAndLeftOffWhenEmpty() throws Exception {
+        SongCfg neighbour = new SongCfg(2, "Já estava", List.of("verso"), "4");
+        ObjectNode body = body(null, "Cordeiro de Deus", "12", List.of("verso"));
+        body.set("moments", JSON.valueToTree(List.of("comunhao", "cordeiro", "cordeiro")));
+        body.set("seasons", JSON.valueToTree(List.of("quaresma")));
+        body.set("celebrations", JSON.valueToTree(List.of("palm-sunday")));
+        body.set("repertoire", JSON.valueToTree(List.of("infancia")));
+        body.set("themes", JSON.valueToTree(List.of("  Espírito  ", "espirito", "Domingo de Ramos")));
+        SongCatalog.Saved saved = SongCatalog.save(List.of(neighbour), body);
+
+        assertEquals(3, saved.song().id());
+        assertEquals(List.of("cordeiro", "comunhao"), saved.song().moments());
+        assertEquals(List.of("quaresma"), saved.song().seasons());
+        assertEquals(List.of("infancia"), saved.song().repertoire());
+        assertEquals(List.of("Espírito", "Domingo de Ramos"), saved.song().themes());
+        assertFalse(new ObjectMapper().writeValueAsString(saved.song()).contains("celebrations"));
+        assertEquals(neighbour, saved.songs().get(0));
+
+        ObjectNode again = body(2, "Já estava", "4", List.of("verso"));
+        again.set("themes", JSON.valueToTree(List.of("espirito")));
+        SongCatalog.Saved second = SongCatalog.save(saved.songs(), again);
+        assertEquals(List.of("Espírito"), second.song().themes());
+        assertEquals(saved.song(), second.songs().get(1));
+
+        ObjectNode cleared = body(saved.song().id(), "Cordeiro de Deus", "12", List.of("verso"));
+        SongCfg empty = SongCatalog.save(second.songs(), cleared).song();
+        assertNull(empty.moments());
+        assertNull(empty.seasons());
+        assertNull(empty.repertoire());
+        assertNull(empty.themes());
     }
 
     private static ObjectNode body(Integer id, String title, String bookId, List<String> content) throws Exception {

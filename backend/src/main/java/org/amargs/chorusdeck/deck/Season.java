@@ -12,12 +12,18 @@ public final class Season {
     private final String titleLayout;
     private final String headerScheme;
     private final String tempoName;
+    private final boolean whiteSolemnity;
 
     private Season(String coverLayout, String titleLayout, String headerScheme, String tempoName) {
+        this(coverLayout, titleLayout, headerScheme, tempoName, false);
+    }
+
+    private Season(String coverLayout, String titleLayout, String headerScheme, String tempoName, boolean whiteSolemnity) {
         this.coverLayout = coverLayout;
         this.titleLayout = titleLayout;
         this.headerScheme = headerScheme;
         this.tempoName = tempoName;
+        this.whiteSolemnity = whiteSolemnity;
     }
 
     public String coverLayout() {
@@ -41,7 +47,16 @@ public final class Season {
         if (scheme == null || scheme.equals(headerScheme)) {
             return this;
         }
-        return new Season(coverLayout, titleLayout, scheme, tempoName);
+        return new Season(coverLayout, titleLayout, scheme, tempoName, whiteSolemnity);
+    }
+
+    /** A white solemnity that keeps its season cover. The header becomes gold; Natal and Páscoa already are. */
+    public Season whiteSolemnity() {
+        if (whiteSolemnity) {
+            return this;
+        }
+        String scheme = headerScheme == null ? null : "accent4";
+        return new Season(coverLayout, titleLayout, scheme, tempoName, true);
     }
 
     public String tempo(String ano) {
@@ -58,29 +73,29 @@ public final class Season {
 
     /** Wash behind the readings. Rose, red, blue, and orange washes are not in assets yet, so those covers use green. A white solemnity uses gold. */
     public String scriptureBackground() {
+        if (whiteSolemnity) {
+            return "background_gold_4x3.jpg";
+        }
         if ("Capa - Domingo III Advento".equals(coverLayout) || "Capa - Domingo IV Quaresma".equals(coverLayout)) {
             return "background_green.jpg";
         }
-        if ("Capa - Solenidade".equals(coverLayout)) {
-            return "background_gold.jpg";
-        }
         return switch (tempoName) {
             case "Tempo de Advento", "Tempo de Quaresma" -> "background_purple.jpg";
-            case "Tempo de Natal", "Tempo Pascal" -> "background_gold.jpg";
+            case "Tempo de Natal", "Tempo Pascal" -> "background_gold_4x3.jpg";
             default -> "background_green.jpg";
         };
     }
 
     /** Colors and logo painted onto the single {@code Capa} layout. */
     public CoverPaint coverPaint() {
-        return switch (coverLayout) {
+        CoverPaint paint = switch (coverLayout) {
             case "Capa - Advento" -> scheme("accent2", 20_000, 80_000, 40_000, 0, 0, "logo_advento.png");
             case "Capa - Quaresma" -> scheme("accent2", 20_000, 80_000, 40_000, 0, 0, "logo_quaresma.png");
             case "Capa - Domingo III Advento" -> scheme("accent3", 40_000, 60_000, 25_000, 0, 0, "logo_gaudete.png");
             case "Capa - Domingo IV Quaresma" -> scheme("accent3", 40_000, 60_000, 25_000, 0, 0, "logo_laetere.png");
             case "Capa - Natal" -> scheme("accent4", 20_000, 80_000, 20_000, 0, 0, "logo_natal.png");
             case "Capa - Páscoa" -> scheme("accent4", 20_000, 80_000, 20_000, 0, 0, "logo_pascoa.png");
-            case "Capa - Solenidade" -> scheme("accent4", 20_000, 80_000, 20_000, 0, 0, "logo_comunhao.png");
+            case "Capa - Solenidade" -> scheme("accent4", 20_000, 80_000, 20_000, 0, 0, "logo_solenidade.png");
             case "Capa - Ramos" -> scheme("accent5", 60_000, 40_000, 20_000, 0, 0, "logo_ramos.png");
             case "Capa - Pentecostes" -> scheme("accent5", 60_000, 40_000, 20_000, 0, 0, "logo_espirito.png");
             case "Capa - Solenidade Pedro Paulo" -> scheme("accent5", 60_000, 40_000, 20_000, 0, 0, "logo_pedro_paulo.png");
@@ -89,6 +104,10 @@ public final class Season {
             case "Capa - Taizé" -> new CoverPaint(null, "E37931", 0, 0, 100_000, "accent4", 60_000, 40_000, "logo_taize.png");
             default -> scheme("accent1", 20_000, 80_000, 25_000, 0, 0, "logo_comum.png");
         };
+        if (whiteSolemnity && "logo_comum.png".equals(paint.logo())) {
+            return scheme("accent4", 20_000, 80_000, 20_000, 0, 0, "logo_solenidade.png");
+        }
+        return paint;
     }
 
     private static CoverPaint scheme(
@@ -137,7 +156,7 @@ public final class Season {
             return season;
         }
         if ("Capa - Solenidade".equals(coverOverride)) {
-            return new Season(coverOverride, FESTIVE_TITLE, null, season.tempoName);
+            return new Season(coverOverride, FESTIVE_TITLE, null, season.tempoName, true);
         }
         if ("Capa - Solenidade Pedro Paulo".equals(coverOverride)) {
             return new Season(coverOverride, ORDINARY_TITLE, "accent5", season.tempoName);

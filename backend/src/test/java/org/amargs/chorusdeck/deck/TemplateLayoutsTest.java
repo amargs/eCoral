@@ -515,6 +515,43 @@ class TemplateLayoutsTest {
     }
 
     @Test
+    void aGoldSolemnityOnOrdinaryTimePaintsTheCoverAndTheReadingsGold() throws Exception {
+        Path yaml = massFile("""
+                date: 2026-11-22
+                opcoes:
+                  credo: longo
+                """);
+        LiturgyDay day = new LiturgyDay(
+                LocalDate.of(2026, 11, 22),
+                "Solenidade de Nosso Senhor Jesus Cristo, Rei do Universo",
+                "comum",
+                null,
+                "A",
+                new LiturgyDay.Reading("Ez 34, 11-12.15-17", "Hei de fazer justiça"),
+                null,
+                "O Senhor é meu pastor",
+                new LiturgyDay.Reading("Mt 25, 31-46", "Sentar-Se-á no seu trono"),
+                null);
+        Path out = Files.createTempFile("chorus-deck", ".pptx");
+        new DeckService().generateMass(
+                new AppConfig(Path.of("unused.pptx"), indexFile(), template(), out),
+                MassRequest.load(yaml).withLiturgy(day).withAccent("accent4"));
+        try (XMLSlideShow ppt = open(out)) {
+            XSLFSlide cover = ppt.getSlides().get(0);
+            assertEquals("Tempo Comum · Ano A", textShape(cover, "Tempo").getText());
+            String background = cover.getSlideLayout().getXmlObject().getCSld().getBg().xmlText();
+            assertTrue(background.contains("accent4"), background);
+            assertArrayEquals(asset("logo_solenidade.png"), coverLogo(cover));
+            String domingo = ((CTShape) textShape(cover, "Domingo").getXmlObject()).xmlText();
+            if (domingo.contains("schemeClr")) {
+                assertTrue(domingo.contains("accent4"), domingo);
+            }
+            assertEquals("accent4", headerScheme(ppt));
+            assertArrayEquals(asset("background_gold_4x3.jpg"), TemplateLayouts.scriptureBackground(ppt));
+        }
+    }
+
+    @Test
     void lentenVerseShrinksBelowTheLayoutSize() throws Exception {
         try (XMLSlideShow templatePpt = new XMLSlideShow(Files.newInputStream(template()))) {
             Assumptions.assumeTrue(hasLayout(templatePpt, TemplateLayouts.LOUVOR),
@@ -683,26 +720,39 @@ class TemplateLayoutsTest {
         assertEquals("background_purple.jpg", Season.resolve("advento", null).scriptureBackground());
         assertEquals("background_green.jpg",
                 Season.resolve("advento", "Capa - Domingo III Advento").scriptureBackground());
-        assertEquals("background_gold.jpg", Season.resolve("natal", null).scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", Season.resolve("natal", null).scriptureBackground());
         assertEquals("background_purple.jpg", Season.resolve("quaresma", null).scriptureBackground());
         assertEquals("background_purple.jpg", Season.resolve("ramos", null).scriptureBackground());
         assertEquals("background_green.jpg",
                 Season.resolve("quaresma", "Capa - Domingo IV Quaresma").scriptureBackground());
-        assertEquals("background_gold.jpg", Season.resolve("pascoa", null).scriptureBackground());
-        assertEquals("background_gold.jpg", Season.resolve("pentecostes", null).scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", Season.resolve("pascoa", null).scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", Season.resolve("pentecostes", null).scriptureBackground());
+
+        Season goldAccent = Season.resolve("comum", null).withHeaderScheme("accent4");
+        assertEquals("logo_comum.png", goldAccent.coverPaint().logo());
+        assertEquals("background_green.jpg", goldAccent.scriptureBackground());
+
+        Season christTheKing = Season.resolve("comum", null).whiteSolemnity();
+        assertEquals("accent4", christTheKing.headerScheme());
+        assertEquals("accent4", christTheKing.coverPaint().backgroundScheme());
+        assertEquals("accent4", christTheKing.coverPaint().textScheme());
+        assertEquals("logo_solenidade.png", christTheKing.coverPaint().logo());
+        assertEquals("Tempo Comum · Ano A", christTheKing.tempo("A"));
+        assertEquals("background_gold_4x3.jpg", christTheKing.scriptureBackground());
+        assertEquals(TemplateLayouts.ORDINARY_TITLE, christTheKing.titleLayout());
 
         Season white = Season.resolve("comum", "Capa - Solenidade");
         assertEquals("Capa - Solenidade", white.coverLayout());
         assertEquals(TemplateLayouts.FESTIVE_TITLE, white.titleLayout());
         assertNull(white.headerScheme());
         assertEquals("Tempo Comum · Ano A", white.tempo("A"));
-        assertEquals("background_gold.jpg", white.scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", white.scriptureBackground());
         assertFalse(white.omitsGloria());
 
         Season immaculate = Season.resolve("advento", "Capa - Solenidade");
         assertEquals(TemplateLayouts.FESTIVE_TITLE, immaculate.titleLayout());
         assertEquals("Tempo de Advento · Ano B", immaculate.tempo("B"));
-        assertEquals("background_gold.jpg", immaculate.scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", immaculate.scriptureBackground());
         assertTrue(immaculate.omitsGloria());
 
         Season apostles = Season.resolve("comum", "Capa - Solenidade Pedro Paulo");
@@ -715,7 +765,7 @@ class TemplateLayoutsTest {
         assertEquals(TemplateLayouts.ORDINARY_TITLE, peace.titleLayout());
         assertEquals("accent6", peace.headerScheme());
         assertEquals("Tempo de Natal · Ano A", peace.tempo("A"));
-        assertEquals("background_gold.jpg", peace.scriptureBackground());
+        assertEquals("background_gold_4x3.jpg", peace.scriptureBackground());
 
         Season mary = Season.resolve("comum", "Capa - Maria");
         assertEquals("accent6", mary.headerScheme());
@@ -984,7 +1034,7 @@ class TemplateLayoutsTest {
             XSLFSlide cover = ppt.getSlides().get(0);
             assertEquals("Capa", cover.getSlideLayout().getName());
             assertEquals("«Bem-aventurados os pobres»", textShape(cover, "Frase").getText());
-            assertArrayEquals(asset("logo_comunhao.png"), coverLogo(cover));
+            assertArrayEquals(asset("logo_solenidade.png"), coverLogo(cover));
         }
     }
 

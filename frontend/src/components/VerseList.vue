@@ -21,7 +21,8 @@ const dragFrom = ref(null)
 const dragOver = ref(null)
 const boldOn = ref(false)
 const italicOn = ref(false)
-const underlineOn = ref(false)
+const removedVerse = ref(null)
+const undoButton = ref(null)
 
 const paired = computed(() => Array.isArray(props.alt))
 
@@ -151,9 +152,36 @@ function onDragEnd() {
 }
 
 function removeVerse(index) {
+  const current = props.modelValue[index]
+  if (!current) return
+  removedVerse.value = {
+    index,
+    verse: { ...current },
+    alt: paired.value && props.alt[index] ? { ...props.alt[index] } : null,
+  }
   const verses = props.modelValue.filter((_, i) => i !== index)
   const alt = paired.value ? props.alt.filter((_, i) => i !== index) : null
   replace(verses, alt)
+  nextTick(() => undoButton.value?.focus())
+}
+
+function undoRemove() {
+  const removed = removedVerse.value
+  if (!removed) return
+  const verses = props.modelValue.slice()
+  const index = Math.min(removed.index, verses.length)
+  verses.splice(index, 0, { ...removed.verse })
+  let alt = null
+  if (paired.value) {
+    alt = props.alt.slice()
+    alt.splice(index, 0, removed.alt ? { ...removed.alt } : blank(props.alt))
+  }
+  removedVerse.value = null
+  replace(verses, alt)
+  nextTick(() => {
+    const boxes = root.value?.querySelectorAll('.verse-row .verse-box')
+    boxes?.[paired.value ? index * 2 : index]?.focus()
+  })
 }
 
 function fieldId(column, item) {
@@ -249,6 +277,10 @@ onUnmounted(() => {
         </select>
       </label>
       <div class="verse-actions"></div>
+    </div>
+    <div v-if="removedVerse" class="verse-undo" role="status">
+      <span>Estrofe retirada.</span>
+      <button ref="undoButton" type="button" @click="undoRemove">Desfazer</button>
     </div>
     <div
       class="verse-insert verse-gap"

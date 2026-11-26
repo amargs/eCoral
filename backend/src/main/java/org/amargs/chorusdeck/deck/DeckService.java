@@ -4,6 +4,7 @@ import org.amargs.chorusdeck.config.AppConfig;
 import org.amargs.chorusdeck.index.SongCfg;
 import org.amargs.chorusdeck.index.SongIndex;
 import org.amargs.chorusdeck.liturgy.LiturgyDay;
+import org.amargs.chorusdeck.liturgy.SundayLibrary;
 import org.amargs.chorusdeck.text.BoldMarkup;
 import org.amargs.chorusdeck.text.FitCache;
 
@@ -261,6 +262,9 @@ public final class DeckService {
                 throw new IllegalArgumentException("Load the liturgy for " + mass.date() + " before generating.");
             }
             Season season = Season.resolve(mass.cover().season(), mass.cover().cover());
+            if (SundayLibrary.solemnityGold(mass.cover().domingo())) {
+                season = season.whiteSolemnity();
+            }
             if (mass.accent() != null && !mass.accent().equals(season.slideAccent())) {
                 season = season.withHeaderScheme(mass.accent());
             }

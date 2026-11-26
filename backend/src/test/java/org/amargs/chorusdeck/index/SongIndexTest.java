@@ -223,6 +223,46 @@ class SongIndexTest {
     }
 
     @Test
+    void reindexKeepsTheMarks() throws Exception {
+        SongCfg previous = new SongCfg(
+                5,
+                "Cordeiro de Deus",
+                List.of("verso"),
+                "12",
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                List.of("comunhao", "cordeiro"),
+                List.of("quaresma"),
+                List.of("infancia"),
+                List.of("Espírito"));
+        SongCfg kept = SongIds.assign(
+                List.of(new SongCfg(1, "Cordeiro de Deus", List.of("novo"))),
+                List.of(previous)).songs().get(0);
+        assertEquals(5, kept.id());
+        assertEquals("12", kept.bookId());
+        assertEquals(List.of("cordeiro", "comunhao"), kept.moments());
+        assertEquals(List.of("quaresma"), kept.seasons());
+        assertEquals(List.of("infancia"), kept.repertoire());
+        assertEquals(List.of("Espírito"), kept.themes());
+
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString(List.of(previous));
+        assertTrue(json.contains("\"moments\":[\"cordeiro\",\"comunhao\"]"));
+        assertTrue(json.contains("\"themes\":[\"Espírito\"]"));
+        assertFalse(mapper.writeValueAsString(List.of(new SongCfg(1, "A", List.of("v")))).contains("moments"));
+        assertEquals(List.of(previous), mapper.readValue(json, new TypeReference<List<SongCfg>>() {}));
+        String leftover = json.replace("\"themes\"", "\"celebrations\":[\"palm-sunday\"],\"themes\"");
+        SongCfg loaded = mapper.readValue(leftover, new TypeReference<List<SongCfg>>() {}).get(0);
+        assertEquals(List.of("Espírito"), loaded.themes());
+        assertFalse(mapper.writeValueAsString(loaded).contains("celebrations"));
+    }
+
+    @Test
     void dropsBoldWhenTheOnlySlideIsFullyBold() {
         SongCfg single = new SongCfg(8, "Song", new ArrayList<>(List.of("**tudo em negrito**")));
         SongCfg multi = new SongCfg(6, "Song", new ArrayList<>(List.of("**refrão**", "verso")));

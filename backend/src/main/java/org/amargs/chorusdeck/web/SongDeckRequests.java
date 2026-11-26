@@ -42,7 +42,11 @@ public final class SongDeckRequests {
             List<String> verseSundays,
             Map<String, String> verseSundayNames,
             Map<String, Estrofes.Plan> estrofesByMark,
-            Map<String, Estrofes.Plan> estrofesAltByMark) {
+            Map<String, Estrofes.Plan> estrofesAltByMark,
+            List<String> moments,
+            List<String> seasons,
+            List<String> repertoire,
+            List<String> themes) {
     }
 
     public record Ready(List<Integer> ids, Path output, Cover cover, List<SlideChoice> choices) {
@@ -74,7 +78,11 @@ public final class SongDeckRequests {
                     song.verseSundays(),
                     sundayNames(song.verseSundays()),
                     plans(song.content(), marks, bookId),
-                    plans(song.contentAlt(), marks, bookId)));
+                    plans(song.contentAlt(), marks, bookId),
+                    song.moments(),
+                    song.seasons(),
+                    song.repertoire(),
+                    song.themes()));
         }
         return views;
     }

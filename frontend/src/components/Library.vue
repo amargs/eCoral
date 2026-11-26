@@ -1,8 +1,12 @@
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { vClipTitle } from '../clipTitle.js'
 import VerseList from './VerseList.vue'
-import { SEASONS, byBookId, languageName, matches, otherLanguage } from '../songs.js'
+import {
+  ETIQUETA_GROUPS, MOMENTS, REPERTOIRE, SEASONS, TAG_PREVIEW, TAG_SEASONS, byBookId,
+  etiquetaChip, etiquetaFilterGroups, etiquetaLabel, fold, hasEveryTempo, languageName, matches,
+  otherLanguage, songEtiquetas, songMatchesEtiqueta,
+} from '../songs.js'
 
 const props = defineProps({
   songs: { type: Array, required: true },
@@ -12,6 +16,7 @@ const props = defineProps({
 const emit = defineEmits(['saved'])
 
 const query = ref('')
+const momentFilter = ref('')
 const editing = ref(false)
 const songId = ref(null)
 const title = ref('')
@@ -24,6 +29,15 @@ const lang = ref('pt')
 const langAlt = ref('la')
 const defaultLyrics = ref('content')
 const varies = ref('')
+const moments = ref([])
+const seasons = ref([])
+const repertoire = ref([])
+const themes = ref([])
+const tagQuery = ref('')
+const tagFocus = ref(false)
+const tagActive = ref(-1)
+const seasonDefaultHidden = ref(false)
+const openRows = ref({})
 const baseline = ref('')
 const busy = ref(false)
 const error = ref('')
@@ -215,7 +229,313 @@ function liturgicalKey(day) {
 }
 
 const visible = computed(() =>
-  props.songs.filter((song) => matches(song, query.value)).sort(byBookId))
+  props.songs.filter((song) => matches(song, query.value) && songMatchesEtiqueta(song, momentFilter.value)).sort(byBookId))
+
+const themeVocabulary = computed(() => {
+  const seen = new Map()
+  for (const song of props.songs) {
+    for (const theme of song.themes || []) rememberTheme(seen, theme)
+  }
+  for (const theme of themes.value) rememberTheme(seen, theme)
+  return [...seen.values()]
+})
+
+function rememberTheme(seen, theme) {
+  const label = String(theme || '').trim()
+  const id = fold(label)
+  if (id && !seen.has(id)) seen.set(id, label)
+}
+
+function songRowTags(song) {
+  return songEtiquetas(song)
+}
+
+function shownRowTags(song) {
+  const tags = songRowTags(song)
+  if (openRows.value[song.id]) return tags
+  return tags.slice(0, TAG_PREVIEW)
+}
+
+function hiddenRowTags(song) {
+  if (openRows.value[song.id]) return 0
+  return Math.max(0, songRowTags(song).length - TAG_PREVIEW)
+}
+
+function toggleRowTags(id) {
+  openRows.value = { ...openRows.value, [id]: !openRows.value[id] }
+}
+
+const etiquetaGroups = computed(() => etiquetaFilterGroups(themeVocabulary.value))
+
+function selectedEtiqueta() {
+  for (const group of etiquetaGroups.value) {
+    const found = group.options.find((option) => option.value === momentFilter.value)
+    if (found) return found
+  }
+  return null
+}
+
+const emptySongs = computed(() => {
+  if (visible.value.length) return { text: '', action: '' }
+  const queryText = query.value.trim()
+  const selected = selectedEtiqueta()
+  if (!props.songs.length && !queryText && !momentFilter.value) {
+    return { text: 'Ainda não há cânticos.', action: '' }
+  }
+  if (momentFilter.value === 'moment:none' && queryText) {
+    return {
+      text: `Não há cânticos sem momento com o título ou número «${queryText}».`,
+      action: 'Mostrar todos',
+    }
+  }
+  if (momentFilter.value === 'moment:none') {
+    return { text: 'Não há cânticos sem momento.', action: 'Mostrar todos' }
+  }
+  if (selected && queryText) {
+    return {
+      text: `Não há cânticos marcados como ${selected.label} com o título ou número «${queryText}».`,
+      action: 'Mostrar todos',
+    }
+  }
+  if (selected) {
+    return {
+      text: `Não há cânticos marcados como ${selected.label}. Abra um cântico e marque-o como ${selected.label}.`,
+      action: 'Mostrar todos',
+    }
+  }
+  if (queryText) {
+    return { text: `Não há cânticos com o título ou número «${queryText}».`, action: 'Limpar pesquisa' }
+  }
+  return { text: '', action: '' }
+})
+
+function showAllSongs() {
+  momentFilter.value = ''
+  query.value = ''
+}
+
+function themeOn(label) {
+  const id = fold(label)
+  return themes.value.some((theme) => fold(theme) === id)
+}
+
+function etiquetaText(tag) {
+  if (tag.kind === 'create' || tag.kind === 'all-seasons') return tag.label
+  return etiquetaLabel(tag.kind, tag.label)
+}
+
+function knownTags() {
+  const tags = [{ kind: 'all-seasons', id: 'all', label: 'Todos os tempos' }]
+  for (const season of TAG_SEASONS) tags.push({ kind: 'season', id: season.id, label: season.label })
+  for (const moment of MOMENTS) tags.push({ kind: 'moment', id: moment.id, label: moment.label })
+  for (const group of REPERTOIRE) tags.push({ kind: 'repertoire', id: group.id, label: group.label })
+  for (const theme of themeVocabulary.value) tags.push({ kind: 'theme', id: fold(theme), label: theme })
+  return tags
+}
+
+function tagApplied(tag) {
+  if (tag.kind === 'all-seasons') return hasEveryTempo(seasons.value)
+  if (tag.kind === 'season') return seasons.value.includes(tag.id)
+  if (tag.kind === 'moment') return moments.value.includes(tag.id)
+  if (tag.kind === 'repertoire') return repertoire.value.includes(tag.id)
+  return themeOn(tag.label)
+}
+
+const appliedTags = computed(() => {
+  const tags = []
+  if (hasEveryTempo(seasons.value)) {
+    tags.push({ kind: 'all-seasons', id: 'all', label: 'Todos os tempos' })
+  } else if (!seasons.value.length && !seasonDefaultHidden.value) {
+    tags.push({ kind: 'all-seasons', id: 'default', label: 'Todos os tempos', virtual: true })
+  } else {
+    for (const season of TAG_SEASONS) {
+      if (seasons.value.includes(season.id)) {
+        tags.push({ kind: 'season', id: season.id, ...etiquetaChip('season', season.label) })
+      }
+    }
+  }
+  for (const moment of MOMENTS) {
+    if (moments.value.includes(moment.id)) {
+      tags.push({ kind: 'moment', id: moment.id, ...etiquetaChip('moment', moment.label) })
+    }
+  }
+  for (const group of REPERTOIRE) {
+    if (repertoire.value.includes(group.id)) {
+      tags.push({ kind: 'repertoire', id: group.id, ...etiquetaChip('repertoire', group.label) })
+    }
+  }
+  for (const theme of themes.value) {
+    const label = String(theme || '').trim()
+    if (label) tags.push({ kind: 'theme', id: fold(label), ...etiquetaChip('theme', label) })
+  }
+  return tags
+})
+
+const seasonDefaultNote = computed(() => (
+  !seasons.value.length && !seasonDefaultHidden.value
+    ? 'Por omissão, o cântico serve em todos os tempos.'
+    : ''
+))
+
+const tagChoices = computed(() => {
+  const queryId = fold(tagQuery.value.trim())
+  if (!queryId) return []
+  return knownTags().filter((tag) => !tagApplied(tag) && (
+    fold(tag.label).includes(queryId) || fold(etiquetaText(tag)).includes(queryId)
+  ))
+})
+
+const canCreateTag = computed(() => {
+  const label = tagQuery.value.trim()
+  const id = fold(label)
+  if (!id) return false
+  return !knownTags().some((tag) => fold(tag.label) === id || fold(etiquetaText(tag)) === id)
+})
+
+const suggestionGroups = computed(() => {
+  const byGroup = new Map(ETIQUETA_GROUPS.map((group) => [group.id, []]))
+  for (const choice of tagChoices.value) {
+    const id = choice.kind === 'all-seasons' ? 'season' : choice.kind
+    byGroup.get(id)?.push(choice)
+  }
+  return ETIQUETA_GROUPS
+    .map((group) => ({ ...group, choices: byGroup.get(group.id) }))
+    .filter((group) => group.choices.length)
+})
+
+const tagOptions = computed(() => {
+  const options = suggestionGroups.value.flatMap((group) => group.choices)
+  if (canCreateTag.value) options.push({ kind: 'create', id: 'create', label: tagQuery.value.trim() })
+  return options
+})
+
+const tagListOpen = computed(() => tagFocus.value && tagQuery.value.trim() !== '' && tagOptions.value.length > 0)
+
+const tagActiveId = computed(() => {
+  const option = tagOptions.value[tagActive.value]
+  return option ? optionElementId(option) : undefined
+})
+
+function optionElementId(option) {
+  const id = String(option.id).replace(/[^a-z0-9]+/gi, '-')
+  return `tag-opt-${option.kind}-${id}`
+}
+
+function syncTagActive() {
+  const queryId = fold(tagQuery.value.trim())
+  const options = tagOptions.value
+  if (!queryId || !options.length) {
+    tagActive.value = -1
+    return
+  }
+  const exact = options.findIndex((option) => option.kind !== 'create' && (
+    fold(option.label) === queryId || fold(etiquetaText(option)) === queryId
+  ))
+  if (exact >= 0) {
+    tagActive.value = exact
+    return
+  }
+  tagActive.value = options.length === 1 && options[0].kind === 'create' ? 0 : -1
+}
+
+watch(tagQuery, syncTagActive)
+
+function applyTag(tag) {
+  if (tag.kind === 'all-seasons') {
+    seasons.value = TAG_SEASONS.map((season) => season.id)
+    seasonDefaultHidden.value = false
+  } else if (tag.kind === 'season') {
+    const base = hasEveryTempo(seasons.value) ? [] : seasons.value
+    if (!base.includes(tag.id)) seasons.value = [...base, tag.id]
+    seasonDefaultHidden.value = false
+  } else if (tag.kind === 'moment' && !moments.value.includes(tag.id)) {
+    moments.value = [...moments.value, tag.id]
+  } else if (tag.kind === 'repertoire' && !repertoire.value.includes(tag.id)) {
+    repertoire.value = [...repertoire.value, tag.id]
+  } else if (tag.kind === 'theme' && !themeOn(tag.label)) {
+    themes.value = [...themes.value, tag.label]
+  }
+  tagQuery.value = ''
+  tagActive.value = -1
+}
+
+function removeTag(tag) {
+  if (tag.kind === 'all-seasons') {
+    seasons.value = []
+    seasonDefaultHidden.value = tag.virtual === true
+    return
+  }
+  if (tag.kind === 'season') seasons.value = seasons.value.filter((id) => id !== tag.id)
+  if (tag.kind === 'moment') moments.value = moments.value.filter((id) => id !== tag.id)
+  if (tag.kind === 'repertoire') repertoire.value = repertoire.value.filter((id) => id !== tag.id)
+  if (tag.kind === 'theme') themes.value = themes.value.filter((theme) => fold(theme) !== tag.id)
+}
+
+function createTheme() {
+  const label = tagQuery.value.trim()
+  if (!label || !canCreateTag.value) return
+  themes.value = [...themes.value, label]
+  tagQuery.value = ''
+  tagActive.value = -1
+}
+
+function commitTag() {
+  const option = tagOptions.value[tagActive.value]
+  if (option?.kind === 'create') {
+    createTheme()
+    return
+  }
+  if (option) {
+    applyTag(option)
+    return
+  }
+  const queryId = fold(tagQuery.value.trim())
+  if (!queryId) return
+  const exact = knownTags().find((tag) => fold(tag.label) === queryId || fold(etiquetaText(tag)) === queryId)
+  if (exact && !tagApplied(exact)) applyTag(exact)
+}
+
+function onTagKeydown(event) {
+  const options = tagOptions.value
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp' || event.key === 'Home' || event.key === 'End') {
+    if (!options.length) return
+    event.preventDefault()
+    if (event.key === 'Home') tagActive.value = 0
+    else if (event.key === 'End') tagActive.value = options.length - 1
+    else if (tagActive.value < 0) tagActive.value = event.key === 'ArrowDown' ? 0 : options.length - 1
+    else {
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      tagActive.value = (tagActive.value + step + options.length) % options.length
+    }
+    scrollTagOption()
+    return
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    commitTag()
+    return
+  }
+  if (event.key === 'Escape') {
+    tagQuery.value = ''
+    tagActive.value = -1
+  }
+}
+
+async function scrollTagOption() {
+  const option = tagOptions.value[tagActive.value]
+  if (!option) return
+  await nextTick()
+  document.getElementById(optionElementId(option))?.scrollIntoView({ block: 'nearest' })
+}
+
+function highlightTag(option) {
+  const index = tagOptions.value.findIndex((item) => item.kind === option.kind && item.id === option.id)
+  if (index >= 0) tagActive.value = index
+}
+
+function markList(value) {
+  return Array.isArray(value) ? value.filter((item) => String(item || '').trim()) : []
+}
 
 const dirty = computed(() => formSnapshot() !== baseline.value)
 
@@ -238,6 +558,10 @@ function formSnapshot() {
     altVerses: secondLanguage.value ? altVerses.value.map((item) => item.markup) : [],
     varies: varies.value,
     marks: varies.value ? verses.value.map((item) => item.mark || '') : [],
+    moments: moments.value,
+    seasons: seasons.value,
+    repertoire: repertoire.value,
+    themes: themes.value,
   })
 }
 
@@ -445,6 +769,12 @@ function startNew() {
   langAlt.value = 'la'
   defaultLyrics.value = 'content'
   varies.value = ''
+  moments.value = []
+  seasons.value = []
+  seasonDefaultHidden.value = false
+  repertoire.value = []
+  themes.value = []
+  tagQuery.value = ''
   error.value = ''
   savedNotice.value = false
   editing.value = true
@@ -468,10 +798,10 @@ async function openSong(song) {
     bookId.value = payload.bookId || ''
     const content = Array.isArray(payload.content) && payload.content.length ? payload.content : ['']
     const alt = Array.isArray(payload.contentAlt) ? payload.contentAlt : []
-    const seasons = Array.isArray(payload.verseSeasons) ? payload.verseSeasons : []
+    const verseSeasonList = Array.isArray(payload.verseSeasons) ? payload.verseSeasons : []
     const markedSundays = Array.isArray(payload.verseSundays) ? payload.verseSundays : []
-    varies.value = seasons.length ? 'tempo' : markedSundays.length ? 'sunday' : ''
-    const marks = varies.value === 'tempo' ? seasons : markedSundays
+    varies.value = verseSeasonList.length ? 'tempo' : markedSundays.length ? 'sunday' : ''
+    const marks = varies.value === 'tempo' ? verseSeasonList : markedSundays
     const hasAlt = alt.some((line) => String(line).trim())
     if (hasAlt) {
       const aligned = alignLanguages(content, alt, marks)
@@ -491,6 +821,12 @@ async function openSong(song) {
       langAlt.value = 'la'
       defaultLyrics.value = 'content'
     }
+    moments.value = markList(payload.moments)
+    seasons.value = markList(payload.seasons).filter((id) => TAG_SEASONS.some((season) => season.id === id))
+    seasonDefaultHidden.value = false
+    repertoire.value = markList(payload.repertoire)
+    themes.value = markList(payload.themes)
+    tagQuery.value = ''
     editing.value = true
     remember()
   } catch (e) {
@@ -627,6 +963,10 @@ async function save() {
   if (songId.value != null) {
     body.id = songId.value
   }
+  body.moments = moments.value
+  body.seasons = seasons.value
+  body.repertoire = repertoire.value
+  body.themes = themes.value
   try {
     const response = await fetch('/api/songs', {
       method: 'PUT',
@@ -689,6 +1029,76 @@ onUnmounted(() => {
           <input v-model="titleAlt" type="text" />
         </label>
       </div>
+      <section class="tag-section">
+        <h2 id="etiquetas-label">Etiquetas</h2>
+        <div class="tag-box">
+          <span v-for="tag in appliedTags" :key="`${tag.kind}-${tag.id}`" class="tag-chip">
+            <span v-if="tag.kindWord" class="etiqueta-kind">{{ tag.kindWord }} ·</span>{{ tag.name || tag.label }}
+            <button type="button" class="tag-remove" :aria-label="`Retirar ${tag.label}`" @click="removeTag(tag)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </span>
+          <input
+            v-model="tagQuery"
+            class="tag-input"
+            type="text"
+            placeholder="Adicionar etiqueta"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-labelledby="etiquetas-label"
+            aria-controls="tag-suggestions"
+            :aria-expanded="tagListOpen"
+            :aria-activedescendant="tagActiveId"
+            @focus="tagFocus = true"
+            @blur="tagFocus = false"
+            @keydown="onTagKeydown"
+          />
+        </div>
+        <ul
+          v-if="tagListOpen"
+          id="tag-suggestions"
+          class="tag-suggest"
+          role="listbox"
+          aria-labelledby="etiquetas-label"
+        >
+          <li v-for="group in suggestionGroups" :key="group.id" class="tag-group" role="presentation">
+            <span :id="`tag-group-${group.id}`">{{ group.label }}</span>
+            <ul role="group" :aria-labelledby="`tag-group-${group.id}`">
+              <li
+                v-for="choice in group.choices"
+                :id="optionElementId(choice)"
+                :key="`${choice.kind}-${choice.id}`"
+                role="option"
+                :aria-selected="tagActiveId === optionElementId(choice)"
+              >
+                <button
+                  type="button"
+                  @mousedown.prevent
+                  @mouseenter="highlightTag(choice)"
+                  @click="applyTag(choice)"
+                >{{ choice.label }}</button>
+              </li>
+            </ul>
+          </li>
+          <li
+            v-if="canCreateTag"
+            id="tag-opt-create-create"
+            class="tag-create"
+            role="option"
+            :aria-selected="tagActiveId === 'tag-opt-create-create'"
+          >
+            <button
+              type="button"
+              @mousedown.prevent
+              @mouseenter="highlightTag({ kind: 'create', id: 'create' })"
+              @click="createTheme"
+            >Criar «{{ tagQuery.trim() }}»</button>
+          </li>
+        </ul>
+        <p v-if="seasonDefaultNote" class="tag-note">{{ seasonDefaultNote }}</p>
+      </section>
       <div class="field verses-field">
         <span>Estrofes e refrões</span>
         <div class="verse-language">
@@ -754,24 +1164,51 @@ onUnmounted(() => {
     </section>
     <section v-else-if="!lectionary" class="panel">
       <div class="panel-head">
-        <input v-model="query" class="search" type="search" placeholder="Título ou número" />
+        <div class="catalog-tools">
+          <input v-model="query" class="search" type="search" placeholder="Título ou número" />
+          <label class="moment-filter">
+            <span>Etiqueta</span>
+            <select v-model="momentFilter">
+              <option value="">Todas</option>
+              <optgroup v-for="group in etiquetaGroups" :key="group.label" :label="group.label">
+                <option v-for="option in group.options" :key="option.value" :value="option.value">{{ option.label }}</option>
+              </optgroup>
+            </select>
+          </label>
+        </div>
         <button class="primary" type="button" @click="startNew">Novo cântico</button>
       </div>
-      <ul ref="songList" class="songs">
+      <ul ref="songList" class="songs" :class="{ 'is-empty': !visible.length }">
           <li v-for="song in visible" :key="song.id">
             <button type="button" class="catalog-song" @click="openSong(song)">
               <span class="song-label">
                 <span class="book-badge">{{ song.bookId || '#' }}</span>
                 <span class="song-name">
-                  {{ song.title }}
-                  <span v-clip-title class="title-alt">{{ song.titleAlt ? `(${song.titleAlt})` : '' }}</span>
+                  <span class="song-title">
+                    <span class="song-title-text">{{ song.title }}</span>
+                    <span v-if="song.titleAlt" v-clip-title class="title-alt">({{ song.titleAlt }})</span>
+                  </span>
                 </span>
+              </span>
+              <span v-if="shownRowTags(song).length" class="song-tags">
+                <span v-for="tag in shownRowTags(song)" :key="tag.key" class="song-mark"><span v-if="tag.kindWord" class="etiqueta-kind">{{ tag.kindWord }} ·</span>{{ tag.name || tag.label }}</span>
               </span>
               <span v-if="!song.hasVerses" class="missing">sem letra</span>
               <span v-else-if="!song.bookId" class="missing">sem número</span>
             </button>
+            <button
+              v-if="hiddenRowTags(song) || openRows[song.id]"
+              type="button"
+              class="song-mark more"
+              :aria-label="openRows[song.id] ? 'Mostrar menos etiquetas' : `Mostrar mais ${hiddenRowTags(song)} etiquetas`"
+              @click="toggleRowTags(song.id)"
+            >{{ openRows[song.id] ? 'menos' : `(+${hiddenRowTags(song)})` }}</button>
           </li>
         </ul>
+      <div v-if="emptySongs.text" class="song-empty">
+        <p role="status">{{ emptySongs.text }}</p>
+        <button v-if="emptySongs.action" type="button" @click="showAllSongs">{{ emptySongs.action }}</button>
+      </div>
       <p v-if="error" class="status error" role="alert">{{ error }}</p>
     </section>
     <div v-if="lectionary" class="catalog-stage">
@@ -899,8 +1336,8 @@ onUnmounted(() => {
       <div class="modal confirm leave-prompt" role="dialog" aria-modal="true" aria-labelledby="leave-changes">
         <p id="leave-changes">Há alterações por guardar. Deseja descartá-las?</p>
         <div class="open-actions">
-          <button id="leave-continue" type="button" @click="stayEditing">Continuar a editar</button>
-          <button class="primary" type="button" @click="confirmLeave">Sair sem guardar</button>
+          <button id="leave-continue" class="primary" type="button" @click="stayEditing">Continuar a editar</button>
+          <button type="button" @click="confirmLeave">Sair sem guardar</button>
         </div>
       </div>
     </div>

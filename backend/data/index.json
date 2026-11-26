@@ -2,7 +2,8 @@
   "id" : 1,
   "title" : "A festa da música",
   "content" : [ "Sentei-me ali à espera, de um abraço doce\nde um som que estava a chegar\ntrazia o terno cheiro, de notas tão soltas\nas pautas que queriam cantar", "**Hoje eu vou celebrar**\n**a festa da música**\n**sentado ali ao pé de ti**\n**Hoje eu vou embalar**\n**na festa da música**\n**só quero que fiques aqui**\n**só quero que fiques aqui**", "Sentei-me ali à espera, à espera de ti\npara aprender a cantar\nem livros em histórias, de um velho jardim\nonde hoje me venho plantar...", "**Hoje eu vou celebrar**\n**a festa da música**\n**sentado ali ao pé de ti**\n**Hoje eu vou embalar**\n**na festa da música**\n**só quero que fiques aqui**\n**só quero que fiques aqui**" ],
-  "bookId" : "2"
+  "bookId" : "2",
+  "seasons" : [ "comum", "advento", "natal", "quaresma", "pascoa" ]
 }, {
   "id" : 2,
   "title" : "Mon âme se repose",
@@ -12,7 +13,9 @@
   "contentAlt" : [ "Mon âme se repose en paix sur Dieu seul:\nDe lui vient mon salut\nOui, sur Dieu seul mon âme se repose\nSe repose en paix" ],
   "lang" : "pt",
   "langAlt" : "fr",
-  "defaultLyrics" : "contentAlt"
+  "defaultLyrics" : "contentAlt",
+  "moments" : [ "acaoDeGracas" ],
+  "repertoire" : [ "taize" ]
 }, {
   "id" : 3,
   "title" : "A ti meu Deus",
@@ -37,7 +40,9 @@
   "id" : 7,
   "title" : "Adeste Fideles",
   "content" : [ "Adeste fideles laeti triumphantes\nvenite, venite in Bethlehem\nNatum videte regen angelorun\n\n**Venite adoremus, venite adoremus**\n**venite adoremus dominum**", "En grege relicto\nhumildes adcunas\nvocati pastores approperant\net nos avanti gradu festinemus\n\n**Venite adoremus, venite adoremus**\n**venite adoremus dominum**", "Aeterni parentis\nsplenderem aeternum\nvelatum sub cerne videmus\nDeum infantem panis involutum\n\n**Venite adoremus, venite adoremus**\n**venite adoremus dominum **" ],
-  "bookId" : "6"
+  "bookId" : "6",
+  "moments" : [ "final" ],
+  "seasons" : [ "natal" ]
 }, {
   "id" : 228,
   "title" : "Adoramus te, O Christe",
@@ -97,7 +102,10 @@
   "id" : 18,
   "title" : "Bom Pastor",
   "content" : [ "Quando Te encontro e descanso, \nTu reconfortas minh’alma\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**", "O Teu festim me conforta, \nFaz-me cantar de alegria\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**", "Tua bondade me ajuda\nNo viver de cada dia\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**", "Por Teus caminhos me guias \nPara louvor do Teu nome\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**", "Não temerei os perigos \nPois sei que Tu estas comigo\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**", "Minha morada p’ra sempre \nSeja Tua casa Senhor\n\n**Cristo, Senhor, és o guia, **\n**O Bom Pastor que me conduz,**\n**Minha vida e minha luz. (X2)**" ],
-  "bookId" : "17"
+  "bookId" : "17",
+  "moments" : [ "comunhao" ],
+  "seasons" : [ "comum", "advento", "natal", "quaresma", "pascoa" ],
+  "themes" : [ "Pastor" ]
 }, {
   "id" : 19,
   "title" : "Braços no ar",
@@ -147,7 +155,10 @@
   "title" : "Confiarei",
   "content" : [ "Confiarei, nessa voz que não se impõe\nMas que ouço bem cá dentro \nNo silêncio a segredar. \nConfiarei, ainda que mil outras vozes \nCorram muito mais velozes \nPara me fazer parar.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, por verdes prados me levas\nE em Teu olhar sossegas \nA pressa do meu olhar. \nConfiarei, a frescura das Tuas fontes\nDeixa a minha vida cheia\nMinha taça a transbordar.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**", "Confiarei, na Tua mão que não me prende\nMas que guia cada passo \nDo caminho que eu fizer, \nConfiarei, ainda que o dia escureça \nNão há mal que me aconteça, \nSe eu contigo estiver.", "*E avançarei, *\n*Avançarei no meu caminho *\n*Agora eu sei, *\n*Que Tu comigo vens também, *\n*Aonde fores, aí estarei *\n*Em Ti avançarei!*", "**O Senhor é meu Pastor **\n**Sei que nada temerei, **\n**Ele guia o meu andar **\n**Sem medo avançarei. (X2)**" ],
   "bookId" : "26",
-  "titleAlt" : "O Senhor é meu pastor"
+  "titleAlt" : "O Senhor é meu pastor",
+  "moments" : [ "comunhao" ],
+  "seasons" : [ "comum", "advento", "natal", "quaresma", "pascoa" ],
+  "themes" : [ "Pastor" ]
 }, {
   "id" : 28,
   "title" : "Consagração a Nossa Senhora",
@@ -278,7 +289,8 @@
   "id" : 52,
   "title" : "Encontra a maré",
   "content" : [ "Quando o mundo está cinzento\nE o vento me quer levar\nQuando não sinto cá dentro\nQue o tempo me quer esperar\nSolto a dor que me engana,\nE chama a desistir\nE prometo a mim mesmo,\nQue hoje, vou resistir", "**Porque essa dor já passou**\n**E agora escrevo quem sou**\n**Hei de perder, hei de sofrer,**\n**Mas vou...**", "**Vou remar contra a maré,**\n**Que a vida não espera por nós**\n**Quando voltar, vou recordar**\n**O fim...**", "Não deixes que a tua história\nSe perca na solidão\nse torne numa memória\nDe esperança que foste em vão\nAnda, vamos todos juntos\nEm frente,  que há quem nos vê\nSomos mais do que uma força, \nCrescemos , sabes porquê?", "**Porque essa dor já passou**\n**E o vento nem tudo agarrou**\n**Pode soprar, não vai levar-me a mim…**", "**Corre de encontro à maré,**\n**Que o mundo precisa de nós**\n**Somos mudança;**\n**não vamos voltar **\n**A estar sós**", "**Vou remar contra a maré,**\n**Que a vida não espera por nós**\n**Quando voltar, vou recordar**\n**O fim...**" ],
-  "bookId" : "53"
+  "bookId" : "53",
+  "themes" : [ "Maria" ]
 }, {
   "id" : 231,
   "title" : "Maria ensina-me a dizer sim",

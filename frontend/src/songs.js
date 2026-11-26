@@ -25,6 +25,9 @@ export const SEASONS = [
   { id: 'pentecostes', label: 'Pentecostes' },
 ]
 
+/** Song tags. Ramos and Pentecostes are particular Sundays, not tempos. */
+export const TAG_SEASONS = SEASONS.filter((season) => season.id !== 'ramos' && season.id !== 'pentecostes')
+
 const SEASON_NAMES = Object.fromEntries(SEASONS.map((season) => [season.id, season.label]))
 
 export function deckFileName(domingo, season, ano) {
@@ -58,6 +61,14 @@ export const MOMENTS = [
   { id: 'comunhao', label: 'Cântico de comunhão' },
   { id: 'acaoDeGracas', label: 'Ação de graças' },
   { id: 'final', label: 'Cântico final' },
+]
+
+export const REPERTOIRE = [
+  { id: 'escutismo', label: 'Escutismo' },
+  { id: 'taize', label: 'Taizé' },
+  { id: 'infancia', label: 'Infância' },
+  { id: 'jovens', label: 'Jovens' },
+  { id: 'oracao', label: 'Oração' },
 ]
 
 export const ACCENTS = [
@@ -319,9 +330,150 @@ export function matches(song, query) {
     || fold(song.bookId || '').includes(needle)
 }
 
-function fold(value) {
+export function fold(value) {
   return (value || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
+}
+
+export const ETIQUETA_GROUPS = [
+  { id: 'season', label: 'Tempo' },
+  { id: 'moment', label: 'Momento' },
+  { id: 'repertoire', label: 'Repertório' },
+  { id: 'theme', label: 'Tema' },
+]
+
+/** How many etiquetas a row shows before the rest are asked for. */
+export const TAG_PREVIEW = 3
+
+const KIND_WORD = {
+  season: 'Tempo',
+  moment: 'Momento',
+  repertoire: 'Repertório',
+  theme: 'Tema',
+}
+
+export function etiquetaChip(kind, name) {
+  const kindWord = KIND_WORD[kind] || ''
+  return {
+    kindWord,
+    name,
+    label: kindWord ? `${kindWord} · ${name}` : name,
+  }
+}
+
+export function etiquetaLabel(kind, label) {
+  return etiquetaChip(kind, label).label
+}
+
+export function hasEveryTempo(seasons) {
+  const ids = seasons || []
+  return TAG_SEASONS.every((season) => ids.includes(season.id))
+}
+
+/** The words a catalog row and the editor use. */
+export function songEtiquetas(song) {
+  const tags = []
+  const seasons = song?.seasons || []
+  if (hasEveryTempo(seasons)) {
+    tags.push({ key: 'all-seasons', label: 'Todos os tempos', kind: 'all-seasons' })
+  } else {
+    for (const season of TAG_SEASONS) {
+      if (seasons.includes(season.id)) {
+        tags.push({
+          key: `season-${season.id}`,
+          kind: 'tempo',
+          ...etiquetaChip('season', season.label),
+        })
+      }
+    }
+  }
+  for (const moment of MOMENTS) {
+    if ((song?.moments || []).includes(moment.id)) {
+      tags.push({
+        key: `moment-${moment.id}`,
+        kind: 'momento',
+        ...etiquetaChip('moment', moment.label),
+      })
+    }
+  }
+  for (const group of REPERTOIRE) {
+    if ((song?.repertoire || []).includes(group.id)) {
+      tags.push({
+        key: `repertoire-${group.id}`,
+        kind: 'repertorio',
+        ...etiquetaChip('repertoire', group.label),
+      })
+    }
+  }
+  for (const theme of song?.themes || []) {
+    const label = String(theme || '').trim()
+    if (label) {
+      tags.push({ key: `theme-${fold(label)}`, kind: 'tema', ...etiquetaChip('theme', label) })
+    }
+  }
+  return tags
+}
+
+export function etiquetaFilterGroups(themes = []) {
+  const groups = [
+    {
+      label: 'Momento',
+      options: [
+        ...MOMENTS.map((moment) => ({
+          value: `moment:${moment.id}`,
+          label: etiquetaLabel('moment', moment.label),
+        })),
+        { value: 'moment:none', label: 'Sem momento' },
+      ],
+    },
+    {
+      label: 'Tempo',
+      options: [
+        { value: 'season:all', label: 'Todos os tempos' },
+        ...TAG_SEASONS.map((season) => ({
+          value: `season:${season.id}`,
+          label: etiquetaLabel('season', season.label),
+        })),
+      ],
+    },
+    {
+      label: 'Repertório',
+      options: REPERTOIRE.map((group) => ({
+        value: `repertoire:${group.id}`,
+        label: etiquetaLabel('repertoire', group.label),
+      })),
+    },
+  ]
+  const seen = new Map()
+  for (const theme of themes) {
+    const label = String(theme || '').trim()
+    const id = fold(label)
+    if (id && !seen.has(id)) seen.set(id, label)
+  }
+  if (seen.size) {
+    groups.push({
+      label: 'Tema',
+      options: [...seen.values()].map((label) => ({
+        value: `theme:${fold(label)}`,
+        label: etiquetaLabel('theme', label),
+      })),
+    })
+  }
+  return groups
+}
+
+export function songMatchesEtiqueta(song, value) {
+  if (!value) return true
+  if (value === 'moment:none') return !(song.moments || []).length
+  if (value.startsWith('moment:')) return (song.moments || []).includes(value.slice('moment:'.length))
+  if (value === 'season:all') return hasEveryTempo(song.seasons)
+  if (value.startsWith('season:')) return (song.seasons || []).includes(value.slice('season:'.length))
+  if (value.startsWith('repertoire:')) return (song.repertoire || []).includes(value.slice('repertoire:'.length))
+  if (value.startsWith('theme:')) {
+    const id = value.slice('theme:'.length)
+    return (song.themes || []).some((theme) => fold(theme) === id)
+  }
+  return true
 }

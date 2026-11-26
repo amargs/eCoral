@@ -1,13 +1,19 @@
 package org.amargs.chorusdeck.index;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.amargs.chorusdeck.liturgy.Lectionary;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record SongCfg(
         int id,
         String title,
@@ -19,12 +25,22 @@ public record SongCfg(
         String langAlt,
         String defaultLyrics,
         List<String> verseSeasons,
-        List<String> verseSundays) {
+        List<String> verseSundays,
+        List<String> moments,
+        List<String> seasons,
+        List<String> repertoire,
+        List<String> themes) {
 
     public static final Set<String> LANGUAGES = Set.of("pt", "en", "es", "fr", "la");
 
     public static final List<String> SEASONS = List.of(
             "comum", "advento", "natal", "quaresma", "ramos", "pascoa", "pentecostes");
+
+    public static final List<String> MOMENTS = List.of(
+            "entrada", "kyrie", "gloria", "aleluia", "dons", "santo", "paiNosso",
+            "cordeiro", "comunhao", "acaoDeGracas", "final");
+
+    public static final List<String> REPERTOIRE = List.of("escutismo", "taize", "infancia", "jovens", "oracao");
 
     public SongCfg {
         if (titleAlt != null) {
@@ -63,6 +79,26 @@ public record SongCfg(
         if (verseSundays != null && verseSundays.size() != rows) {
             throw new IllegalArgumentException("Cada caixa de texto precisa de um domingo.");
         }
+        moments = known(moments, MOMENTS, "O momento não é conhecido.");
+        seasons = known(seasons, SEASONS, "O tempo não é conhecido.");
+        repertoire = known(repertoire, REPERTOIRE, "O repertório não é conhecido.");
+        themes = themes(themes);
+    }
+
+    public SongCfg(
+            int id,
+            String title,
+            List<String> content,
+            String bookId,
+            String titleAlt,
+            List<String> contentAlt,
+            String lang,
+            String langAlt,
+            String defaultLyrics,
+            List<String> verseSeasons,
+            List<String> verseSundays) {
+        this(id, title, content, bookId, titleAlt, contentAlt, lang, langAlt, defaultLyrics,
+                verseSeasons, verseSundays, null, null, null, null);
     }
 
     public SongCfg(int id, String title, List<String> content) {
@@ -125,7 +161,11 @@ public record SongCfg(
                 null,
                 null,
                 sized(verseSeasons, rows),
-                sized(verseSundays, rows));
+                sized(verseSundays, rows),
+                moments,
+                seasons,
+                repertoire,
+                themes);
     }
 
     /**
@@ -147,7 +187,17 @@ public record SongCfg(
             keptDefault = null;
         }
         return new SongCfg(
-                id, title, content, bookId, titleAlt, alt, keptLang, keptLangAlt, keptDefault, seasons, sundays);
+                id, title, content, bookId, titleAlt, alt, keptLang, keptLangAlt, keptDefault, seasons, sundays,
+                moments, this.seasons, repertoire, themes);
+    }
+
+    /** The same folding Cancioneiro uses to search a title. Espírito and espirito are one theme. */
+    public static String fold(String value) {
+        if (value == null || value.isBlank()) {
+            return "";
+        }
+        String folded = Normalizer.normalize(value.toLowerCase(Locale.ROOT), Normalizer.Form.NFD);
+        return folded.replaceAll("\\p{M}", "");
     }
 
     private static List<String> sized(List<String> marks, int rows) {
@@ -189,5 +239,52 @@ public record SongCfg(
             marks.add(mark);
         }
         return List.copyOf(marks);
+    }
+
+    private static List<String> known(List<String> raw, List<String> allowed, String error) {
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        Set<String> found = new LinkedHashSet<>();
+        for (String mark : raw) {
+            if (mark == null || mark.isBlank()) {
+                continue;
+            }
+            String id = mark.strip();
+            if (!allowed.contains(id)) {
+                throw new IllegalArgumentException(error);
+            }
+            found.add(id);
+        }
+        if (found.isEmpty()) {
+            return null;
+        }
+        List<String> ordered = new ArrayList<>();
+        for (String id : allowed) {
+            if (found.contains(id)) {
+                ordered.add(id);
+            }
+        }
+        return List.copyOf(ordered);
+    }
+
+    /** Keeps the first spelling of each folded theme. An empty list stays absent. */
+    private static List<String> themes(List<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        LinkedHashMap<String, String> kept = new LinkedHashMap<>();
+        for (String theme : raw) {
+            if (theme == null) {
+                continue;
+            }
+            String label = theme.strip();
+            String id = fold(label);
+            if (id.isEmpty()) {
+                continue;
+            }
+            kept.putIfAbsent(id, label);
+        }
+        return kept.isEmpty() ? null : List.copyOf(kept.values());
     }
 }

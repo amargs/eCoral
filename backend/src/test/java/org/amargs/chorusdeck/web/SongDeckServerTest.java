@@ -590,6 +590,36 @@ class SongDeckServerTest {
     }
 
     @Test
+    void theSongListReturnsMomentsAndStillListsAnUnmarkedSong() throws Exception {
+        Path dir = Files.createTempDirectory("chorus-deck");
+        Path index = dir.resolve("index.json");
+        SongIndex.write(index, List.of(
+                new SongCfg(1, "Cordeiro de Deus", List.of("verso"), "12"),
+                new SongCfg(2, "Já estava", List.of("verso"), "4")));
+        Javalin app = app(dir, index);
+        try {
+            HttpResponse<String> saved = putSong(app, """
+                    {"id":1,"title":"Cordeiro de Deus","bookId":"12","content":["verso"],
+                    "moments":["cordeiro","comunhao"],"seasons":["quaresma"],
+                    "repertoire":["infancia"],"themes":["Espírito"]}
+                    """);
+            assertEquals(200, saved.statusCode(), saved.body());
+            JsonNode songs = JSON.readTree(send(app, HttpRequest.newBuilder(uri(app, "/api/songs")).GET().build()).body());
+            assertEquals("cordeiro", songs.get(0).get("moments").get(0).asText());
+            assertEquals(2, songs.size());
+            assertFalse(songs.get(1).has("moments"));
+
+            HttpResponse<String> other = putSong(app, """
+                    {"id":2,"title":"Já estava, corrigido","bookId":"4","content":["verso"]}
+                    """);
+            assertEquals(200, other.statusCode(), other.body());
+            assertEquals(List.of("cordeiro", "comunhao"), SongIndex.read(index).get(0).moments());
+        } finally {
+            app.stop();
+        }
+    }
+
+    @Test
     void exportSlidesWritesTheCatalogueBesideTheChosenFolder() throws Exception {
         Path dir = Files.createTempDirectory("chorus-deck");
         Path index = dir.resolve("index.json");

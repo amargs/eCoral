@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import org.amargs.chorusdeck.liturgy.Lectionary;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 /** Creates or replaces one song in the index the app is using. */
@@ -54,11 +55,17 @@ public final class SongCatalog {
         }
         List<SongCfg> next = new ArrayList<>(songs == null ? List.of() : songs);
         JsonNode idNode = body.get("id");
+        int replacing = idNode != null && idNode.isIntegralNumber() ? idNode.intValue() : -1;
+        List<String> moments = marks(body.get("moments"), SongCfg.MOMENTS, "O momento não é conhecido.");
+        List<String> seasons = marks(body.get("seasons"), SongCfg.SEASONS, "O tempo não é conhecido.");
+        List<String> repertoire = marks(body.get("repertoire"), SongCfg.REPERTOIRE, "O repertório não é conhecido.");
+        List<String> themes = themes(body.get("themes"), next, replacing);
         if (idNode == null || idNode.isNull()) {
             int id = nextId(next);
             SongCfg song = new SongCfg(
                     id, title, content.lines(), bookId, titleAlt, contentAlt.lines(),
-                    lang, langAlt, defaultLyrics, verseSeasons, verseSundays);
+                    lang, langAlt, defaultLyrics, verseSeasons, verseSundays,
+                    moments, seasons, repertoire, themes);
             next.add(song);
             return new Saved(next, song);
         }
@@ -70,7 +77,8 @@ public final class SongCatalog {
             if (next.get(i).id() == id) {
                 SongCfg song = new SongCfg(
                         id, title, content.lines(), bookId, titleAlt, contentAlt.lines(),
-                        lang, langAlt, defaultLyrics, verseSeasons, verseSundays);
+                        lang, langAlt, defaultLyrics, verseSeasons, verseSundays,
+                        moments, seasons, repertoire, themes);
                 next.set(i, song);
                 return new Saved(next, song);
             }
@@ -149,6 +157,82 @@ public final class SongCatalog {
             }
         }
         return next;
+    }
+
+    /** Marks the editor sent, in the order the catalogue already uses. An empty group stays absent. */
+    private static List<String> marks(JsonNode node, List<String> allowed, String error) {
+        if (node == null || node.isNull() || node.isEmpty()) {
+            return null;
+        }
+        if (!node.isArray()) {
+            throw new IllegalArgumentException(error);
+        }
+        List<String> raw = texts(node, error);
+        if (raw.isEmpty()) {
+            return null;
+        }
+        for (String id : raw) {
+            if (!allowed.contains(id)) {
+                throw new IllegalArgumentException(error);
+            }
+        }
+        List<String> ordered = new ArrayList<>();
+        for (String id : allowed) {
+            if (raw.contains(id)) {
+                ordered.add(id);
+            }
+        }
+        return List.copyOf(ordered);
+    }
+
+    private static List<String> texts(JsonNode node, String error) {
+        List<String> raw = new ArrayList<>();
+        for (JsonNode item : node) {
+            if (!item.isTextual()) {
+                throw new IllegalArgumentException(error);
+            }
+            String text = item.asText().strip();
+            if (!text.isEmpty()) {
+                raw.add(text);
+            }
+        }
+        return raw;
+    }
+
+    /**
+     * A theme already saved on another song keeps the spelling that song stored.
+     * A new label is stored as typed. Espírito and espirito are one theme.
+     */
+    private static List<String> themes(JsonNode node, List<SongCfg> songs, int replacing) {
+        if (node == null || node.isNull() || node.isEmpty()) {
+            return null;
+        }
+        if (!node.isArray()) {
+            throw new IllegalArgumentException("O tema é texto.");
+        }
+        LinkedHashMap<String, String> known = new LinkedHashMap<>();
+        for (SongCfg song : songs) {
+            if (song.id() == replacing || song.themes() == null) {
+                continue;
+            }
+            for (String theme : song.themes()) {
+                known.putIfAbsent(SongCfg.fold(theme), theme);
+            }
+        }
+        List<String> incoming = new ArrayList<>();
+        for (JsonNode item : node) {
+            if (!item.isTextual()) {
+                throw new IllegalArgumentException("O tema é texto.");
+            }
+            String label = item.asText().strip();
+            String id = SongCfg.fold(label);
+            if (id.isEmpty()) {
+                continue;
+            }
+            incoming.add(known.getOrDefault(id, label));
+            known.putIfAbsent(id, label);
+        }
+        return incoming.isEmpty() ? null : incoming;
     }
 
     private static String text(JsonNode node) {

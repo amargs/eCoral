@@ -94,16 +94,16 @@
       "season" : "advento",
       "primeira" : {
         "referencia" : "Is 40, 1-5, 9-11",
-        "citacao" : ""
+        "citacao" : "Preparai o caminho do Senhor"
       },
       "segunda" : {
         "referencia" : "2Pe 3, 8-14",
-        "citacao" : ""
+        "citacao" : "Esperamos os novos céus e a nova terra"
       },
-      "salmo" : "",
+      "salmo" : "Mostrai-nos o vosso amor, dai-nos a vossa salvação, dai-nos a vossa salvação.",
       "evangelho" : {
         "referencia" : "Mc 1, 1-8",
-        "citacao" : ""
+        "citacao" : "Endireitai os caminhos do Senhor"
       }
     },
     "advent-3/B" : {
@@ -112,16 +112,16 @@
       "cover" : "Capa - Domingo III Advento",
       "primeira" : {
         "referencia" : "Is 61, 1-2, 10-11",
-        "citacao" : ""
+        "citacao" : "Exulto de alegria no Senhor"
       },
       "segunda" : {
         "referencia" : "1Ts 5, 16-24",
-        "citacao" : ""
+        "citacao" : "1 Tes 5, 16-24"
       },
-      "salmo" : "",
+      "salmo" : "A minha alma exulta no Senhor.",
       "evangelho" : {
         "referencia" : "Jo 1, 6-8, 19-28",
-        "citacao" : ""
+        "citacao" : "No meio de vós está Alguém que não conheceis"
       }
     },
     "lent-4/B" : {
@@ -130,18 +130,18 @@
       "cover" : "Capa - Domingo IV Quaresma",
       "primeira" : {
         "referencia" : "2Cr 36, 14-16, 19-23",
-        "citacao" : ""
+        "citacao" : "A indignação e a misericórdia do Senhor manifesta-se no exílio e na libertação do povo"
       },
       "segunda" : {
         "referencia" : "Ef 2, 4-10",
-        "citacao" : ""
+        "citacao" : "Mortos por causa dos nossos pecados, salvos pela graça"
       },
-      "salmo" : "",
+      "salmo" : "Se eu de ti me não lembrar, Jerusalém. Fique presa a minha língua, fique presa a minha língua.",
       "evangelho" : {
         "referencia" : "Jo 3, 14-21",
-        "citacao" : ""
+        "citacao" : "Deus enviou o seu Filho, para que o mundo seja salvo por Ele"
       },
-      "louvor" : "Deus amou tanto o mundo\nque Lhe Deu o seu Filho Unigénito;\nQuem acredita n’Ele tem a vida eterna."
+      "louvor" : "Deus amou tanto o mundo que Lhe Deu o seu Filho Unigénito; Quem acredita n’Ele tem a vida eterna."
     },
     "pentecost/B" : {
       "domingo" : "Solenidade do Pentecostes",
@@ -165,18 +165,18 @@
       "season" : "ramos",
       "primeira" : {
         "referencia" : "Is 50, 4-7",
-        "citacao" : ""
+        "citacao" : "Não desviei o meu rosto dos que Me ultrajavam, mas sei que não ficarei desiludido"
       },
       "segunda" : {
         "referencia" : "Flp 2, 6-11",
-        "citacao" : ""
+        "citacao" : "Humilhou-Se a Si próprio; por isso Deus O exaltou"
       },
-      "salmo" : "",
+      "salmo" : "Meu Deus, meu Deus, porque me abandonastes?",
       "evangelho" : {
         "referencia" : "Mc 14, 1-15, 47",
-        "citacao" : ""
+        "citacao" : "Paixão de Nosso Senhor Jesus Cristo"
       },
-      "louvor" : "Cristo obedeceu até à morte\ne morte de cruz.\nPor isso Deus O exaltou\ne Lhe deu um nome que está acima de todos os nomes."
+      "louvor" : "Cristo obedeceu até à morte e morte de cruz. Por isso Deus O exaltou e Lhe deu um nome que está acima de todos os nomes."
     },
     "ordinary-20/B" : {
       "domingo" : "Domingo XX",
@@ -252,34 +252,34 @@
       "season" : "quaresma",
       "primeira" : {
         "referencia" : "Jr 31, 31-34",
-        "citacao" : ""
+        "citacao" : "Estabelecerei uma aliança nova e não mais recordarei os seus pecados"
       },
       "segunda" : {
         "referencia" : "Hb 5, 7-9",
-        "citacao" : ""
+        "citacao" : "Aprendeu a obediência e tornou-se causa de salvação eterna"
       },
-      "salmo" : "",
+      "salmo" : "Dai-me, Senhor, um coração puro.",
       "evangelho" : {
         "referencia" : "Jo 12, 20-33",
-        "citacao" : ""
+        "citacao" : "Se o grão de trigo, lançado à terra, morrer, dará muito fruto"
       },
-      "louvor" : "Se alguém Me quiser servir,\nque Me siga, diz o Senhor,\nE onde Eu estiver,\nali estará também o meu servo."
+      "louvor" : "Se alguém Me quiser servir, que Me siga, diz o Senhor. E onde Eu estiver, ali estará também o meu servo."
     },
     "easter-5/B" : {
       "domingo" : "Domingo V",
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 9, 26-31",
-        "citacao" : ""
+        "citacao" : "Atos 9, 26-31"
       },
       "segunda" : {
         "referencia" : "1Jo 3, 18-24",
-        "citacao" : ""
+        "citacao" : "É este o seu mandamento: acreditar e amar"
       },
-      "salmo" : "",
+      "salmo" : "Eu Vos louvo, Senhor, no meio da multidão. Eu Vos louvo, Senhor, eu Vos louvo, Senhor.",
       "evangelho" : {
         "referencia" : "Jo 15, 1-8",
-        "citacao" : ""
+        "citacao" : "Quem permanece em Mim e Eu nele dá muito fruto"
       }
     },
     "ordinary-17/B" : {
@@ -322,16 +322,16 @@
       "season" : "advento",
       "primeira" : {
         "referencia" : "Is 63, 16-17, 64, 1, 3-8",
-        "citacao" : ""
+        "citacao" : "Oh se rasgásseis os céus e descêsseis"
       },
       "segunda" : {
         "referencia" : "1Cor 1, 3-9",
-        "citacao" : ""
+        "citacao" : "Esperamos a manifestação de Nosso Senhor Jesus Cristo"
       },
-      "salmo" : "",
+      "salmo" : "Senhor nosso Deus, fazei-nos voltar, mostrai-nos o vosso rosto e seremos salvos.",
       "evangelho" : {
         "referencia" : "Mc 13, 33-37",
-        "citacao" : ""
+        "citacao" : "Vigiai, porque não sabeis quando virá o dono da casa"
       }
     },
     "ordinary-31/A" : {
@@ -390,16 +390,16 @@
       "season" : "natal",
       "primeira" : {
         "referencia" : "Is 60, 1-6",
-        "citacao" : ""
+        "citacao" : "Brilha sobre ti a glória do Senhor"
       },
       "segunda" : {
         "referencia" : "Ef 3, 2-3, 5-6",
-        "citacao" : ""
+        "citacao" : "Os gentios recebem a mesma herança prometida"
       },
-      "salmo" : "",
+      "salmo" : "Virão adorar-Vos, Senhor, todos os povos, todos os povos da terra.",
       "evangelho" : {
         "referencia" : "Mt 2, 1-12",
-        "citacao" : ""
+        "citacao" : "Viemos do Oriente adorar o Rei"
       }
     },
     "ordinary-2/B" : {
@@ -407,16 +407,16 @@
       "season" : "comum",
       "primeira" : {
         "referencia" : "1Sm 3, 3-10, 19",
-        "citacao" : ""
+        "citacao" : "Falai, Senhor, que o vosso servo escuta"
       },
       "segunda" : {
         "referencia" : "1Cor 6, 13-15, 17-20",
-        "citacao" : ""
+        "citacao" : "Os vossos corpos são membros de Cristo"
       },
-      "salmo" : "",
+      "salmo" : "Eu venho, Senhor, para fazer a vossa vontade",
       "evangelho" : {
         "referencia" : "Jo 1, 35-42",
-        "citacao" : ""
+        "citacao" : "Foram ver onde morava e ficaram com Ele"
       }
     },
     "easter-4/B" : {
@@ -424,16 +424,16 @@
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 4, 8-12",
-        "citacao" : ""
+        "citacao" : "Em nenhum outro há salvação"
       },
       "segunda" : {
         "referencia" : "1Jo 3, 1-2",
-        "citacao" : ""
+        "citacao" : "Veremos a Deus tal como Ele é"
       },
-      "salmo" : "",
+      "salmo" : "A pedra que rejeitaram os construtores tornou-se pedra angular.",
       "evangelho" : {
         "referencia" : "Jo 10, 11-18",
-        "citacao" : ""
+        "citacao" : "O Bom Pastor dá a vida pelas suas ovelhas"
       }
     },
     "ordinary-32/A" : {
@@ -475,16 +475,16 @@
       "season" : "natal",
       "primeira" : {
         "referencia" : "Is 42, 1-4, 6-7",
-        "citacao" : ""
+        "citacao" : "Eis o meu servo, enlevo da minha alma"
       },
       "segunda" : {
         "referencia" : "At 10, 34-38",
-        "citacao" : ""
+        "citacao" : "Deus ungiu-O com o Espírito Santo"
       },
-      "salmo" : "",
+      "salmo" : "O Senhor abençoará o seu povo. O Senhor abençoará o seu povo na paz.",
       "evangelho" : {
         "referencia" : "Mc 1, 7-11",
-        "citacao" : ""
+        "citacao" : "Tu és o meu Filho muito amado: em Ti pus a minha complacência"
       }
     },
     "lent-1/B" : {
@@ -492,18 +492,18 @@
       "season" : "quaresma",
       "primeira" : {
         "referencia" : "Gn 9, 8-15",
-        "citacao" : ""
+        "citacao" : "A aliança de Deus com Noé, salvo das águas do dilúvio"
       },
       "segunda" : {
         "referencia" : "1Pe 3, 18-22",
-        "citacao" : ""
+        "citacao" : "O Batismo que agora vos salva"
       },
-      "salmo" : "",
+      "salmo" : "Todos os vossos caminhos, Senhor, são amor e verdade, são amor e verdade.",
       "evangelho" : {
         "referencia" : "Mc 1, 12-15",
-        "citacao" : ""
+        "citacao" : "Era tentado por Satanás e os Anjos serviam-n’O"
       },
-      "louvor" : "Nem só de pão vive o homem,\nMas de toda a palavra que sai da boca de Deus."
+      "louvor" : "Nem só de pão vive o homem, Mas de toda a palavra que sai da boca de Deus."
     },
     "all-saints" : {
       "domingo" : "Solenidade de Todos os Santos",
@@ -545,16 +545,16 @@
       "season" : "comum",
       "primeira" : {
         "referencia" : "Ez 34, 11-12, 15-17",
-        "citacao" : ""
+        "citacao" : "Quanto a vós, meu rebanho, hei de fazer justiça entre ovelhas e ovelhas"
       },
       "segunda" : {
         "referencia" : "1Cor 15, 20-26, 28",
-        "citacao" : ""
+        "citacao" : "Entregará o reino a Deus Pai, para que seja tudo em todos"
       },
-      "salmo" : "",
+      "salmo" : "O Senhor é meu pastor: nada me faltará, nada me faltará.",
       "evangelho" : {
         "referencia" : "Mt 25, 31-46",
-        "citacao" : ""
+        "citacao" : "Sentar-Se-á no seu trono glorioso e separará uns dos outros"
       }
     },
     "ordinary-11/A" : {
@@ -630,16 +630,16 @@
       "season" : "quaresma",
       "primeira" : {
         "referencia" : "Ex 20, 1-17",
-        "citacao" : ""
+        "citacao" : "A lei foi dada por Moisés"
       },
       "segunda" : {
         "referencia" : "1Cor 1, 22-25",
-        "citacao" : ""
+        "citacao" : "Nós pregamos Cristo crucificado, escândalo para os homens, mas sabedoria de Deus para os que são chamados"
       },
-      "salmo" : "",
+      "salmo" : "Senhor, Senhor, Vós tendes palavras de vida eterna.",
       "evangelho" : {
         "referencia" : "Jo 2, 13-25",
-        "citacao" : ""
+        "citacao" : "Destruí este templo e em três dias o levantarei"
       },
       "louvor" : "Deus amou tanto o mundo\nque Lhe Deu o seu Filho Unigénito;\nQuem acredita n’Ele tem a vida eterna."
     },
@@ -648,18 +648,18 @@
       "season" : "quaresma",
       "primeira" : {
         "referencia" : "Gn 22, 1-2, 9-13, 15-18",
-        "citacao" : ""
+        "citacao" : "O sacrifício do nosso Patriarca Abraão"
       },
       "segunda" : {
         "referencia" : "Rm 8, 31-34",
-        "citacao" : ""
+        "citacao" : "Deus não poupou o seu próprio Filho"
       },
-      "salmo" : "",
+      "salmo" : "Caminharei na terra dos vivos na presença do Senhor.",
       "evangelho" : {
         "referencia" : "Mc 9, 2-10",
-        "citacao" : ""
+        "citacao" : "Este é o meu Filho muito amado"
       },
-      "louvor" : "No meio da nuvem luminosa,\nouviu-se a voz do Pai:\n«Este é o meu Filho muito amado: escutai-O»."
+      "louvor" : "No meio da nuvem luminosa, ouviu-se a voz do Pai: «Este é o meu Filho muito amado: escutai-O»."
     },
     "advent-1/A" : {
       "domingo" : "Domingo I",
@@ -734,16 +734,16 @@
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 1, 1-11",
-        "citacao" : ""
+        "citacao" : "Elevou-Se à vista deles"
       },
       "segunda" : {
         "referencia" : "Ef 4, 1-13",
-        "citacao" : ""
+        "citacao" : "Colocou-O à sua direita nos Céus"
       },
-      "salmo" : "",
+      "salmo" : "Ergue-Se Deus, o Senhor, em júbilo e ao som da trombeta.",
       "evangelho" : {
         "referencia" : "Mc 16, 15-20",
-        "citacao" : ""
+        "citacao" : "Foi elevado ao Céu e sentou-Se à direita de Deus"
       }
     },
     "advent-4/B" : {
@@ -751,16 +751,16 @@
       "season" : "advento",
       "primeira" : {
         "referencia" : "2Sm 7, 1-5, 8-11, 16",
-        "citacao" : ""
+        "citacao" : "O reino de David permanecerá eternamente na presença do Senhor"
       },
       "segunda" : {
         "referencia" : "Rm 16, 25-27",
-        "citacao" : ""
+        "citacao" : "O mistério encoberto desde os tempos eternos foi agora manifestado"
       },
-      "salmo" : "",
+      "salmo" : "Cantarei eternamente as misericórdias do Senhor. Cantarei eternamente!",
       "evangelho" : {
         "referencia" : "Lc 1, 26-38",
-        "citacao" : ""
+        "citacao" : "Conceberás e darás à luz um Filho"
       }
     },
     "ordinary-3/B" : {
@@ -836,16 +836,16 @@
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 4, 32-35",
-        "citacao" : ""
+        "citacao" : "Um só coração e uma só alma"
       },
-      "salmo" : "",
+      "salmo" : "Aclamai o Senhor, porque Ele é bom: o seu amor é para sempre.",
       "evangelho" : {
         "referencia" : "Jo 20, 19-31",
-        "citacao" : ""
+        "citacao" : "Oito dias depois, veio Jesus..."
       },
       "segunda" : {
         "referencia" : "1Jo 5, 1-6",
-        "citacao" : ""
+        "citacao" : "Todo o que nasceu de Deus vence o mundo"
       }
     },
     "easter-3/B" : {
@@ -853,16 +853,16 @@
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 3, 13-15, 17-19",
-        "citacao" : ""
+        "citacao" : "Matastes o autor da vida; mas Deus ressuscitou-o dos mortos"
       },
       "segunda" : {
         "referencia" : "1Jo 2, 1-5",
-        "citacao" : ""
+        "citacao" : "Ele é a vítima de propiciação pelos nossos pecados e também pelos do mundo inteiro"
       },
-      "salmo" : "",
+      "salmo" : "Fazei brilhar sobre nós, Senhor, a luz do vosso rosto",
       "evangelho" : {
         "referencia" : "Lc 24, 35-48",
-        "citacao" : ""
+        "citacao" : "Assim está escrito que o Messias havia de sofrer e de ressuscitar dos mortos ao terceiro dia"
       }
     },
     "easter-6/B" : {
@@ -870,16 +870,16 @@
       "season" : "pascoa",
       "primeira" : {
         "referencia" : "At 10, 25-26, 34-35, 44-48",
-        "citacao" : ""
+        "citacao" : "O Espírito Santo difundia-se também sobre os pagãos"
       },
       "segunda" : {
         "referencia" : "1Jo 4, 7-10",
-        "citacao" : ""
+        "citacao" : "Deus é amor"
       },
-      "salmo" : "",
+      "salmo" : "Diante dos povos manifestou Deus a salvação.",
       "evangelho" : {
         "referencia" : "Jo 15, 9-17",
-        "citacao" : ""
+        "citacao" : "Ninguém tem maior amor do que aquele que dá a vida pelos amigos"
       }
     },
     "corpus-christi/B" : {
@@ -1304,6 +1304,37 @@
       "salmo" : "",
       "evangelho" : {
         "referencia" : "Lc 21, 25-28, 34-36",
+        "citacao" : ""
+      }
+    },
+    "mary-mother-of-god" : {
+      "domingo" : "Solenidade de Santa Maria, Mãe de Deus",
+      "season" : "natal",
+      "cover" : "Capa - Solenidade Paz",
+      "primeira" : {
+        "referencia" : "Num 6, 22-27",
+        "citacao" : "Invocarão o meu nome sobre os filhos de Israel e Eu os abençoarei"
+      },
+      "salmo" : "Deus tenha compaixão de nós, ele nos dê a Sua bênção. Deus tenha compaixão de nós.",
+      "evangelho" : {
+        "referencia" : "Lc 2, 16-21",
+        "citacao" : "Encontraram Maria, José e o Menino"
+      },
+      "segunda" : {
+        "referencia" : "Gal 4, 4-7",
+        "citacao" : "Deus enviou o seu Filho, nascido de uma mulher"
+      }
+    },
+    "lent-2/A" : {
+      "domingo" : "Domingo II",
+      "season" : "quaresma",
+      "primeira" : {
+        "referencia" : "",
+        "citacao" : ""
+      },
+      "salmo" : "",
+      "evangelho" : {
+        "referencia" : "",
         "citacao" : ""
       }
     }
