@@ -77,12 +77,13 @@ public final class Season {
             return "background_gold_4x3.jpg";
         }
         if ("Capa - Domingo III Advento".equals(coverLayout) || "Capa - Domingo IV Quaresma".equals(coverLayout)) {
-            return "background_green.jpg";
+            return "background_pink_4x3.jpg";
         }
+        // TODO missing blue, red
         return switch (tempoName) {
-            case "Tempo de Advento", "Tempo de Quaresma" -> "background_purple.jpg";
+            case "Tempo de Advento", "Tempo de Quaresma" -> "background_purple_4x3.jpg";
             case "Tempo de Natal", "Tempo Pascal" -> "background_gold_4x3.jpg";
-            default -> "background_green.jpg";
+            default -> "background_green_4x3.jpg";
         };
     }
 

@@ -523,9 +523,9 @@ public final class DeckService {
     private static void applyScriptureBackground(XMLSlideShow ppt, Path template, Season season) throws IOException {
         Path image = assetsDir(template).resolve(season.scriptureBackground());
         if (!Files.isRegularFile(image)) {
-            Path green = assetsDir(template).resolve("background_green.jpg");
+            Path green = assetsDir(template).resolve("background_green_4x3.jpg");
             if (Files.isRegularFile(green)) {
-                LOG.info("Scripture background " + image.getFileName() + " is missing; using background_green.jpg");
+                LOG.info("Scripture background " + image.getFileName() + " is missing; using background_green_4x3.jpg");
                 image = green;
             } else {
                 LOG.info("Scripture background " + image.getFileName() + " is not in assets yet");
